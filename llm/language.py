@@ -25,13 +25,23 @@ if __package__:
 else:
     from utils import read_json
 
-instruction = """TODO: say who the LLM is and what it must do."""
+instruction = """You translate posts sent to disaster-relief coordinators into English."""
 
-context = """TODO: the labels, rules and facts the LLM needs."""
+context = """Posts can be in Haitian Creole, French, Urdu written in Latin letters, English or other languages.
+Keep names of places and people exactly as they are written, such as Delmas 60 or Umer kot.
+Keep every number. Translate everything else in full. Do not add or remove facts.
+If the post is already in English, copy it as it is."""
 
-examples = """TODO: a few examples of input and the exact output you want."""
+examples = """Post: Nou bezwen dlo nan Delmas 60, nou se 200 fanmi.
+Output: {"language": "Haitian Creole", "english": "We need water in Delmas 60, we are 200 families."}
+Post: Nous avons besoin de tentes a Jacmel.
+Output: {"language": "French", "english": "We need tents in Jacmel."}
+Post: Hyderabad: hamen khana chahiye.
+Output: {"language": "Urdu", "english": "Hyderabad: we need food."}
+Post: The road to Leogane is open.
+Output: {"language": "English", "english": "The road to Leogane is open."}"""
 
-output_format = """TODO: the exact JSON the LLM must return."""
+output_format = """Return one JSON object with two keys: language (the language name in English) and english."""
 
 
 def build_prompt(post):
@@ -45,14 +55,22 @@ Output:</query>"""
 
 
 def process_post(post):
-    # TODO: write this function. The docstring at the top of this file is the contract.
-    # 1. build_prompt(...), call
-    #    ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500}),
-    #    and read the answer with read_json.
-    # 2. Check it: language is a str, and english is a str that is not empty. Ask for the two keys language and english.
-    #    Ask again (up to 3 tries) if it fails, then raise ValueError.
-    # 3. translated is False if the language is English, and then english is the post exactly as written. Return {"language": ..., "english": ..., "translated": ...}.
-    raise NotImplementedError("process_post is not written yet")
+    prompt = build_prompt(post)
+    valid = False
+    tries = 0
+    while not valid and tries < 3:
+        output = ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500})
+        answer = read_json(output.response)
+        valid = isinstance(answer.get("language"), str) and isinstance(answer.get("english"), str) and answer["english"] != ""
+        tries += 1
+    if not valid:
+        raise ValueError("Language got an answer it can't use: " + output.response)
+    translated = answer["language"].lower() != "english"
+    english = answer["english"]
+    if not translated:
+        english = post             # keep an English post exactly as it was written
+    result = {"language": answer["language"], "english": english, "translated": translated}
+    return result
 
 
 if __name__ == "__main__":
