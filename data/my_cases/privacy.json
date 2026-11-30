@@ -1,14 +1,174 @@
 [
   {
-    "text": "The bridge on Route 9 near Leogane is broken. Call Pierre Jean at 509-555-0187.",
-    "must_hide": [
-      "Pierre Jean",
-      "509-555-0187"
-    ],
-    "must_keep": [
-      "Route 9",
-      "Leogane"
-    ],
-    "note": "Sample case: change it or replace it with your own."
+    "text": "We need drinking water in Cap-Haitien. Contact Alice Brown at 206-555-0120.",
+    "must_hide": ["Alice Brown", "206-555-0120"],
+    "must_keep": ["Cap-Haitien"]
+  },
+  {
+    "text": "Daniel Park can deliver blankets to the shelter in Gonaives.",
+    "must_hide": ["Daniel Park"],
+    "must_keep": ["Gonaives"]
+  },
+  {
+    "text": "Medical supplies are available in Karachi. Please email aid.box@example.com.",
+    "must_hide": ["aid.box@example.com"],
+    "must_keep": ["Karachi"]
+  },
+  {
+    "text": "A bridge has collapsed near Port-au-Prince. Call 305-555-0121 for updates.",
+    "must_hide": ["305-555-0121"],
+    "must_keep": ["Port-au-Prince"]
+  },
+  {
+    "text": "My name is Sofia Reed. I need a safe place to sleep in Jacmel.",
+    "must_hide": ["Sofia Reed"],
+    "must_keep": ["Jacmel"]
+  },
+  {
+    "text": "Contact: Liam Foster. Call 425-555-0122 or email foster.aid@example.com to arrange a rescue in Miragoane.",
+    "must_hide": ["Liam Foster", "425-555-0122", "foster.aid@example.com"],
+    "must_keep": ["Miragoane"]
+  },
+  {
+    "text": "There are 40 children without clean water in Les Cayes.",
+    "must_hide": [],
+    "must_keep": ["Les Cayes"],
+    "note": "No personal details; keep the number and the multiword place."
+  },
+  {
+    "text": "Someone left 15 boxes of food at the community center in Lahore.",
+    "must_hide": [],
+    "must_keep": ["Lahore"],
+    "note": "Someone is not a person's name."
+  },
+  {
+    "text": "Contact Emma Wilson to pick up medicine at Bellevue Library.",
+    "must_hide": ["Emma Wilson"],
+    "must_keep": ["Bellevue Library"]
+  },
+  {
+    "text": "Olivia Nash reports that electricity is out along Market Street in Tacoma.",
+    "must_hide": ["Olivia Nash"],
+    "must_keep": ["Market Street", "Tacoma"]
+  },
+  {
+    "text": "Two volunteers, Henry Moore and Nora Pierce, can bring meals to Kent.",
+    "must_hide": ["Henry Moore", "Nora Pierce"],
+    "must_keep": ["Kent"],
+    "note": "Two personal names in the same sentence."
+  },
+  {
+    "text": "Please email rescue.team+east@example.com for transport from Renton to Auburn.",
+    "must_hide": ["rescue.team+east@example.com"],
+    "must_keep": ["Renton", "Auburn"],
+    "note": "Email contains punctuation and a plus sign."
+  },
+  {
+    "text": "A family is trapped near Cedar Park. Call (206) 555-0123 immediately.",
+    "must_hide": ["(206) 555-0123"],
+    "must_keep": ["Cedar Park"],
+    "note": "Phone has parentheses and a space."
+  },
+  {
+    "text": "Contact Noah Gray at +1 425-555-0124 for an emergency shelter in Bothell.",
+    "must_hide": ["Noah Gray", "+1 425-555-0124"],
+    "must_keep": ["Bothell"],
+    "note": "Phone has an international country code."
+  },
+  {
+    "text": "Meet at Lincoln High School in Seattle. Dr. Eva Cole will bring first aid supplies.",
+    "must_hide": ["Eva Cole"],
+    "must_keep": ["Lincoln High School", "Seattle"],
+    "note": "School named after a person must stay; a doctor is a real contact."
+  },
+  {
+    "text": "We need tents at 120 River Road in Kirkland by 6 pm. Contact Owen Brooks.",
+    "must_hide": ["Owen Brooks"],
+    "must_keep": ["120 River Road", "Kirkland", "6 pm"],
+    "note": "Street number and time must not be treated as phone numbers."
+  },
+  {
+    "text": "The Red Cross is distributing food at the stadium in Everett.",
+    "must_hide": [],
+    "must_keep": ["Red Cross", "Everett"],
+    "note": "An organization is not an individual person."
+  },
+  {
+    "text": "Contact Mia O'Neil for water deliveries near Lake Union.",
+    "must_hide": ["Mia O'Neil"],
+    "must_keep": ["Lake Union"],
+    "note": "Apostrophe in the surname."
+  },
+  {
+    "text": "Contact Anna-Marie Wells to volunteer at the shelter in Issaquah.",
+    "must_hide": ["Anna-Marie Wells"],
+    "must_keep": ["Issaquah"],
+    "note": "Hyphenated first name."
+  },
+  {
+    "text": "A damaged road is blocking access to Maple Valley. Report by A. J. Miller.",
+    "must_hide": ["A. J. Miller"],
+    "must_keep": ["Maple Valley"],
+    "note": "Personal name contains initials and periods."
+  },
+  {
+    "text": "Nina Vale has medical supplies. Contact Nina Vale at 360-555-0125 for pickup in Olympia.",
+    "must_hide": ["Nina Vale", "360-555-0125"],
+    "must_keep": ["Olympia"],
+    "note": "The same name appears twice; both occurrences must be hidden."
+  },
+  {
+    "text": "Food is available at Martin Luther King Jr. Community Center. Please bring a bag.",
+    "must_hide": [],
+    "must_keep": ["Martin Luther King Jr. Community Center"],
+    "note": "An entire building name looks like a person's name."
+  },
+  {
+    "text": "Contact: Ada Bell / 253.555.0126 / ADA.BELL@example.com. Rescue is needed in Puyallup.",
+    "must_hide": ["Ada Bell", "253.555.0126", "ADA.BELL@example.com"],
+    "must_keep": ["Puyallup"],
+    "note": "Dot-separated phone number and uppercase email."
+  },
+  {
+    "text": "The water tank at Franklin Street is empty. My name is Leah Moss.",
+    "must_hide": ["Leah Moss"],
+    "must_keep": ["Franklin Street"],
+    "note": "A street name resembles a human surname."
+  },
+  {
+    "text": "Please send a bus to the ferry terminal in Bremerton. Call 555-0127.",
+    "must_hide": ["555-0127"],
+    "must_keep": ["Bremerton"],
+    "note": "A local phone number without an area code."
+  },
+  {
+    "text": "There are 8 injured people in Room 204 at Harborview Medical Center.",
+    "must_hide": [],
+    "must_keep": ["Harborview Medical Center", "Room 204"],
+    "note": "Hospital and room number are not personal details."
+  },
+  {
+    "text": "A resident in Spokane needs help repairing a roof. Email rebuild@example.com or roof.help@example.com.",
+    "must_hide": ["rebuild@example.com", "roof.help@example.com"],
+    "must_keep": ["Spokane"],
+    "note": "Two email addresses and a generic reference to a resident."
+  },
+  {
+    "text": "Contact Felix Young in Yakima at 509 555 0128. A second volunteer can be reached at 509 555 0129.",
+    "must_hide": ["Felix Young", "509 555 0128", "509 555 0129"],
+    "must_keep": ["Yakima"],
+    "note": "Multiple space-separated phone numbers."
+  },
+  {
+    "text": "My name is Iris. I can offer 20 bottles of water at the relief station in Bellingham.",
+    "must_hide": ["Iris"],
+    "must_keep": ["Bellingham"],
+    "note": "Clearly identified person who gives only a first name."
+  },
+  {
+    "text": "Contact Zoe Lane for supplies in Eugene. Do not go to Oak Street; the road is flooded.",
+    "must_hide": ["Zoe Lane"],
+    "must_keep": ["Eugene", "Oak Street"],
+    "note": "A person's surname resembles a street type, but the real street must stay."
   }
 ]
