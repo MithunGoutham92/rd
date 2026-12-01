@@ -1,7 +1,32 @@
 [
-  {
-    "post": "I can bring 20 tents and some blankets to Petion-Ville on Saturday.",
-    "kind": "offer",
-    "note": "Sample case: change it or replace it with your own."
-  }
+  {"post": "20 families in Stone Village didn't have clean water since Monday!", "kind": "request", "note": "1"},
+  {"post": "We have extra blankets to share but need 2 doctors in Hill Town!", "kind": "request", "note": "2"},
+  {"post": "There are 15 people waiting for food for two days.", "kind": "request", "note": "3"},
+  {"post": "Please help clean the road in Old Mill Road, there are 3 fallen trees.", "kind": "request", "note": "4"},
+  {"post": "6 PEOPLE STUCK ON ROUTE 14 SINCE LAST NIGHT", "kind": "request", "note": "5"},
+  {"post": "WE NEED LIGHT HERE TONIGHT!!!!!", "kind": "request", "note": "6"},
+  {"post": "Need rescue! The old water tower on Route 14 fell right now! There are 4 people!", "kind": "request", "note": "7"},
+  {"post": "Need generator and 20 liters of fuel before friday", "kind": "request", "note": "8"},
+  {"post": "When will someone come fix the roof of the school on Apple Street in Green Town??", "kind": "request", "note": "9"},
+  {"post": "Is there any boat that can carry 4 people by 6 pm? We are nearby the Gold River.", "kind": "request", "note": "10"},
+  {"post": "Fairhaven Community Center now serving 300 hot meals every evening.", "kind": "offer", "note": "11"},
+  {"post": "My house flooded but I still have a truck, can give rides tomorrow morning.", "kind": "offer", "note": "12"},
+  {"post": "St. Agnes Clinic opens from 9 am to 5 pm, offering first aid kits and medicine.", "kind": "offer", "note": "13"},
+  {"post": "Pine Hollow Elementary School open, room for 50 people", "kind": "offer", "note": "14"},
+  {"post": "If you are looking for a place to sleep, there are 40 sleeping bags and 25 beds in the Hope Shelter on Main Road until the end of the month.", "kind": "offer", "note": "15"},
+  {"post": "I'm a nurse, can help anyone who is hurt", "kind": "offer", "note": "16"},
+  {"post": "There are spaces for 100 people in the Lake Town Church all night.", "kind": "offer", "note": "17"},
+  {"post": "Watch out your battery! We have 8 phone chargers in our camp 24 hours a day.", "kind": "offer", "note": "18"},
+  {"post": "The City Hall will offer 5 boxes of warm clothes and 30 pairs of shoes on Saturday.", "kind": "offer", "note": "19"},
+  {"post": "Bringing 200 bars of soap and 10 packs of sanitary pads to the shelter this weekend.", "kind": "offer", "note": "20"},
+  {"post": "Gold River near Stone Village rising since this morning.", "kind": "report", "note": "21"},
+  {"post": "Blue gas station back open, only 1 pump working.", "kind": "report", "note": "22"},
+  {"post": "Central Market open again!! 20 shops.", "kind": "report", "note": "23"},
+  {"post": "Is the storm coming back next week??", "kind": "report", "note": "24"},
+  {"post": "Fire in pine forest started two hours ago, about 2 kilometers burning.", "kind": "report", "note": "25"},
+  {"post": "I saw smoke up the hill at 3 pm.", "kind": "report", "note": "26"},
+  {"post": "Power back on park road after three days, 50 homes", "kind": "report", "note": "27"},
+  {"post": "What do people need most? we are collecting donations", "kind": "report", "note": "28"},
+  {"post": "Everyone in Apple Village safe after the storm", "kind": "report", "note": "29"},
+  {"post": "News says storm moving north", "kind": "report", "note": "30"}
 ]
