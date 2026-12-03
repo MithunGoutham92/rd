@@ -26,13 +26,46 @@ else:
 NEED_TYPES = ["rescue", "medical", "food_water", "shelter", "infrastructure", "other"]
 URGENCIES = ["emergency", "high", "normal", "low"]
 
-instruction = """TODO: say who the LLM is and what it must do."""
+instruction = """You are a triage assistant for disaster-relief coordinators. You read one post from someone
+affected by a disaster (or someone offering help) and list every kind of need the post is about, plus how
+urgent it is. Only use the labels given below."""
 
-context = """TODO: the labels, rules and facts the LLM needs."""
+context = """Need labels (list every one that fits the post, in any order):
+- rescue: people trapped, buried, under rubble, stuck in floodwater, missing, or not yet rescued.
+- medical: injured or sick people, doctors, nurses, hospitals, clinics, medicine, first aid, pregnant women needing care.
+- food_water: food, drinking water, clean water, hunger, thirst, cooking, rice, meals.
+- shelter: no place to sleep, homeless, tents, tarps, camps, houses with no roof where people need a place to live.
+- infrastructure: roads, bridges, electricity, power, lights, phone network, transport, damaged buildings that need repair.
+- other: anything else, such as clothes, money, jobs, school, questions, rumors, thanks, or news with no need.
 
-examples = """TODO: a few examples of input and the exact output you want."""
+Rules:
+- A post can have more than one need. List all of them. Example: "water, food and medicine" -> ["food_water", "medical"].
+- Offers of help count too. Someone offering to bring food is about food_water.
+- Water and food are the same label: food_water.
+- Use "other" only when none of the other labels fit.
+- Do not guess needs the post does not mention.
 
-output_format = """TODO: the exact JSON the LLM must return."""
+Urgency labels (pick exactly one):
+- emergency: lives at risk right now (trapped people, serious injuries, no water for days).
+- high: urgent need for many people (hunger, no shelter, sick people) but not life-or-death this hour.
+- normal: a need that matters but is not urgent, offers of help, repair requests.
+- low: questions, rumors, thanks, general news."""
+
+examples = """Post: "My brother is stuck under the collapsed school on Rue Lamarre and we hear him calling."
+Output: {"needs": ["rescue"], "urgency": "emergency"}
+
+Post: "The clinic in Petit-Goave has run out of bandages and our children have fevers. We also have no rice."
+Output: {"needs": ["medical", "food_water"], "urgency": "high"}
+
+Post: "Our neighborhood has had no power for a week and the bridge to the market is broken."
+Output: {"needs": ["infrastructure"], "urgency": "normal"}
+
+Post: "Is it true the airport will open again on Monday?"
+Output: {"needs": ["other"], "urgency": "low"}"""
+
+output_format = """Return only JSON with exactly these two keys:
+{"needs": [one or more of "rescue", "medical", "food_water", "shelter", "infrastructure", "other"], "urgency": one of "emergency", "high", "normal", "low"}
+No other keys and no text outside the JSON."""
 
 
 def build_prompt(post):
@@ -46,14 +79,38 @@ Output:</query>"""
 
 
 def sort_post(post):
-    # TODO: write this function. The docstring at the top of this file is the contract.
-    # 1. build_prompt(...), call
-    #    ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500}),
-    #    and read the answer with read_json.
-    # 2. Check it: answer["needs"] is a list and answer["urgency"] is in URGENCIES. Ask the LLM to list every need the post has.
-    #    Ask again (up to 3 tries) if it fails, then raise ValueError.
-    # 3. Your code, not the LLM, picks need_type: the first word in NEED_TYPES that is in the list (or "other"). Return {"need_type": ..., "urgency": ...}.
-    raise NotImplementedError("sort_post is not written yet")
+    prompt = build_prompt(post)
+    tries = 0
+    while tries < 3:
+        tries += 1
+        output = ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500})
+        answer = read_json(output.response)
+
+        needs = answer.get("needs")
+        urgency = answer.get("urgency")
+        # The LLM sometimes gives one word instead of a list: turn it into a list.
+        if isinstance(needs, str):
+            needs = [needs]
+        if not isinstance(needs, list):
+            continue
+        # Clean up each need: lower case, no extra spaces.
+        cleaned = []
+        for need in needs:
+            if isinstance(need, str):
+                cleaned.append(need.strip().lower())
+        if not isinstance(urgency, str) or urgency.strip().lower() not in URGENCIES:
+            continue
+        urgency = urgency.strip().lower()
+
+        # My code, not the LLM, picks the need type: the first word in NEED_TYPES that the LLM listed.
+        need_type = "other"
+        for word in NEED_TYPES:
+            if word in cleaned:
+                need_type = word
+                break
+        return {"need_type": need_type, "urgency": urgency}
+
+    raise ValueError("The LLM did not give a usable need list and urgency after 3 tries.")
 
 
 if __name__ == "__main__":
