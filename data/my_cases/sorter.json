@@ -1,7 +1,146 @@
 [
   {
-    "post": "We are 40 families in Carrefour with no clean water since the storm.",
+    "post": "2 WORKERS ON ROOF FLOOD ALL ROUND CANT GET OUT NEED BOAT",
+    "need_type": "rescue",
+    "note": "Hard: Short all-caps post without punctuation; workers cannot escape floodwater and need physical rescue."
+  },
+  {
+    "post": "Three people are still inside a collapsed warehouse after the earthquake. Emergency rescue teams are needed.",
+    "need_type": "rescue"
+  },
+  {
+    "post": "clinic has meds roads open but 5 ppl traped in collapsed flats",
+    "need_type": "rescue",
+    "note": "Hard: Typo, abbreviations and no punctuation; medicine and roads are available but people remain trapped."
+  },
+  {
+    "post": "food till tmrw but old ppl stuck upstairs flood all round cant get out",
+    "need_type": "rescue",
+    "note": "Hard: Abbreviations and no punctuation; food is available but elderly residents cannot escape floodwater."
+  },
+  {
+    "post": "The electricity went out during the landslide, and two hikers have not returned. Their families are asking for a search team.",
+    "need_type": "rescue",
+    "note": "Hard: Both infrastructure damage and missing people are mentioned. Rescue takes priority."
+  },
+  {
+    "post": "Several residents were injured by falling debris and need medical treatment at the nearest hospital.",
+    "need_type": "medical"
+  },
+  {
+    "post": "kid at evac centre high fevr needs medic now",
+    "need_type": "medical",
+    "note": "Hard: Short post with a typo and no punctuation; urgent medical care does not by itself imply physical rescue."
+  },
+  {
+    "post": "shelter safe water ok but diabetics out of inslin",
+    "need_type": "medical",
+    "note": "Hard: Misspelled medication and no punctuation; shelter and water needs are met but insulin is needed."
+  },
+  {
+    "post": "BRIDGE BROKEN AMBULANCE CANT REACH US KID CANT BREATHE",
+    "need_type": "medical",
+    "note": "Hard: All caps and no punctuation; medical and infrastructure needs coexist, so medical takes priority. A blocked ambulance alone is not physical rescue."
+  },
+  {
+    "post": "Volunteers have delivered meals and blankets, but the local health center has no sterile bandages left for patients injured in the earthquake.",
+    "need_type": "medical",
+    "note": "Hard: Food and shelter supplies have been delivered, but medical supplies are still needed."
+  },
+  {
+    "post": "NO CLEAN WATR IN VILLAGE 3 DAYS",
     "need_type": "food_water",
-    "note": "Sample case: change it or replace it with your own."
+    "note": "Hard: Short all-caps post with a typo and no punctuation; the stated need is clean drinking water."
+  },
+  {
+    "post": "The emergency food distribution center has run out of meals for displaced families.",
+    "need_type": "food_water"
+  },
+  {
+    "post": "no injuries nobody missing beds ok but drinkin water dirty need safe water",
+    "need_type": "food_water",
+    "note": "Hard: Informal spelling and no punctuation; rescue, medical and shelter needs are absent but safe drinking water is needed."
+  },
+  {
+    "post": "power back but 80 ppl no fod since yday",
+    "need_type": "food_water",
+    "note": "Hard: Typo, abbreviations and no punctuation; power is restored but the food shortage remains."
+  },
+  {
+    "post": "A volunteer group can provide tents and clothing, but families with infants are urgently asking for formula and clean water.",
+    "need_type": "food_water",
+    "note": "Hard: Shelter supplies are offered, but the families are requesting food and water."
+  },
+  {
+    "post": "20 FAMILIES HOMES GONE NEED TENTS TO SLEEP IN",
+    "need_type": "shelter",
+    "note": "Hard: Short all-caps post without punctuation; loss of homes and a request for tents indicate shelter, not physical rescue."
+  },
+  {
+    "post": "The evacuation center is already full, and displaced residents need another safe place to stay.",
+    "need_type": "shelter"
+  },
+  {
+    "post": "rescuers say all safe food here but homes gone nowhere to sleep tonite",
+    "need_type": "shelter",
+    "note": "Hard: Informal spelling and no punctuation; rescue is completed and food is available but shelter is still needed."
+  },
+  {
+    "post": "The damaged power lines have been repaired, yet the evacuation gym is no longer safe to occupy. We need another temporary place to stay.",
+    "need_type": "shelter",
+    "note": "Hard: Infrastructure damage has been resolved. The remaining need is shelter."
+  },
+  {
+    "post": "dont need meds or water need tents for 14 famlies homes unsafe",
+    "need_type": "shelter",
+    "note": "Hard: Typo, abbreviations and no punctuation; medical and water needs are explicitly denied and tents are requested."
+  },
+  {
+    "post": "main brige washed out only road to city pls repair",
+    "need_type": "infrastructure",
+    "note": "Hard: Short post with a typo and no punctuation; the request is bridge repair with no stated physical rescue need."
+  },
+  {
+    "post": "The earthquake damaged the electrical substation, leaving the entire neighborhood without power. Repair crews are needed.",
+    "need_type": "infrastructure"
+  },
+  {
+    "post": "all evacuated safe supplies here but only bridge gone needs rebuild",
+    "need_type": "infrastructure",
+    "note": "Hard: Short post without punctuation; evacuation is completed and supplies are available but the bridge still needs repair."
+  },
+  {
+    "post": "FOOD OK SHELTER OK NO INJURIES POWER LINES DOWN MAIN ST NEED REPAIR CREW",
+    "need_type": "infrastructure",
+    "note": "Hard: All caps and no punctuation; food, shelter and medical needs are absent but electrical repairs are needed."
+  },
+  {
+    "post": "The injured residents have already received treatment, but two drainage channels remain blocked by debris and road crews are needed to clear them.",
+    "need_type": "infrastructure",
+    "note": "Hard: Medical needs have been handled. The remaining problem is infrastructure maintenance."
+  },
+  {
+    "post": "WHAT TIME IS TMRW WEATHER FORECAST",
+    "need_type": "other",
+    "note": "Hard: Short all-caps question with an abbreviation and no punctuation; no relief need is stated."
+  },
+  {
+    "post": "The local school is hosting an educational seminar about the history of earthquakes in the region.",
+    "need_type": "other"
+  },
+  {
+    "post": "radio said evac finished yday anyone know when they first aired it",
+    "need_type": "other",
+    "note": "Hard: Abbreviations and no punctuation; asks about a past broadcast after evacuation was completed, with no active rescue need."
+  },
+  {
+    "post": "We are organizing an exhibition about the flood to document what happened to our town. No relief supplies or emergency services are being requested.",
+    "need_type": "other",
+    "note": "Hard: The topic is disaster-related, but no disaster relief is needed."
+  },
+  {
+    "post": "school quake dril next week what time is weather forcast out",
+    "need_type": "other",
+    "note": "Hard: Typos and no punctuation; a future preparedness drill and forecast question do not establish an active relief need."
   }
 ]
