@@ -21,13 +21,82 @@ if __package__:
 else:
     from utils import read_json
 
-instruction = """TODO: say who the LLM is and what it must do."""
+#instruction = """TODO: say who the LLM is and what it must do."""
+instruction = """You are an AI assistant helping disaster-relief coordinators write situation reports.
 
-context = """TODO: the labels, rules and facts the LLM needs."""
+Your task is to summarize the needs and damage reported in messages from a specific area.
 
-examples = """TODO: a few examples of input and the exact output you want."""
+Use only facts explicitly stated in the provided messages. Do not add assumptions, estimates, or information from your own knowledge.
 
-output_format = """TODO: the exact JSON the LLM must return."""
+Write clearly and concisely so coordinators can quickly understand the situation."""
+
+#context = """TODO: the labels, rules and facts the LLM needs."""
+context = """Follow these rules:
+
+1. Organize the information into two categories:
+   - Needs: requests for water, food, shelter, medical help, rescue, or other assistance.
+   - Damage: reported damage to roads, bridges, buildings, homes, power systems, or other infrastructure.
+
+2. Use only the provided messages as evidence. Do not invent facts or explain causes that are not stated.
+
+3. Keep exact numbers, quantities, and location names when they are mentioned. Do not guess missing information.
+
+4. Do not repeat the same incident multiple times. Keep distinct incidents separate, even when they happen in the same area.
+
+5. Do not include personal names, phone numbers, or email addresses in the report.
+
+6. Write short factual sentences. Avoid unnecessary explanations or emotional language.
+
+7. Include a Needs or Damage category only when the messages provide relevant information. Do not invent a statement for a category with no evidence.
+
+8. Do not invent message counts or message IDs. These will be handled by the main program.
+
+9. If none of the messages contains a need or damage, return an empty section string."""
+
+#examples = """TODO: a few examples of input and the exact output you want."""
+examples = """Example 1:
+Area: Delmas 60
+Posts:
+We are 40 people in Delmas 60 without clean water.
+The main road in Delmas 60 is blocked.
+Output:
+{"section": "Needs: 40 people in Delmas 60 need clean water.\\nDamage: The main road in Delmas 60 is blocked."}
+
+Example 2:
+Area: Jacmel
+Posts:
+The bridge in Jacmel is damaged.
+Output:
+{"section": "Damage: The bridge in Jacmel is damaged."}
+
+Example 3:
+Area: Carrefour
+Posts:
+A shelter in Carrefour needs blankets.
+Output:
+{"section": "Needs: A shelter in Carrefour needs blankets."}
+
+Example 4:
+Area: Jacmel
+Posts:
+Is the airport open for tourists this weekend?
+Output:
+{"section": ""}"""
+
+#output_format = """TODO: the exact JSON the LLM must return."""
+output_format = """Return only a valid JSON object with exactly one key:
+
+{"section": "Needs: ...\\nDamage: ..."}
+
+The value of "section" must be a string.
+
+Use short factual sentences. Include only categories supported by the messages.
+
+If only Needs or only Damage is reported, include only that category.
+
+If there are no relevant needs or damage, use an empty string.
+
+Do not include markdown, explanations, or additional JSON keys."""
 
 
 def build_prompt(area_name, post_texts):
