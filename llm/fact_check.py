@@ -27,13 +27,51 @@ if __package__:
 else:
     from utils import split_sentences, read_json
 
-instruction = """TODO: say who the LLM is and what it must do."""
+instruction = (
+    "You are a fact checker for disaster-relief reports. Check each report sentence against "
+    "the posts and return the IDs of all posts that independently support its meaning."
+)
 
-context = """TODO: the labels, rules and facts the LLM needs."""
+context = (
+    "Check each post separately. If the post's meaning implies the report sentence, include "
+    "its ID, even with different wording, numeric format, or extra facts in the post. "
+    "Permission for an activity supports that people are allowed to perform it. A question "
+    "supports the fact that the question was asked.\n\n"
+    "Match the actor, action, affected object, place, time, quantity, cause, and restriction "
+    "whenever stated. Every detail must refer to the same event in that one post. "
+    "A similar topic, place, or need does not by itself establish a different action. "
+    "If any stated detail conflicts or is missing, omit that ID. "
+    "A report may omit extra source details, provided every fact it states still follows "
+    "from that post. "
+    "Verify the claim's named subject and location for each ID before including it."
+)
 
-examples = """TODO: a few examples of input and the exact output you want."""
+examples = """Posts:
+#35: Members only may reserve the art studio.
+#69: Visitors may reserve the reading room.
+Sentence: A member can reserve the art studio.
+Evidence: #35 gives members permission. #69 names a different group and room.
+Output: {"post_ids": [35]}
 
-output_format = """TODO: the exact JSON the LLM must return."""
+Posts:
+#35: Members only may reserve the art studio.
+#69: Visitors may reserve the reading room.
+Sentence: Every visitor may reserve the art studio.
+Evidence: #35 limits studio reservations to members. #69 permits reservations in a different room.
+Output: {"post_ids": []}
+
+Posts:
+#17: The ceramics club lent twelve tools to the dance group.
+#49: The dance group borrowed 12 tools from the ceramics club.
+#76: The ceramics club counted twenty tools.
+Sentence: The dance group borrowed twelve tools from the ceramics club.
+Evidence: #17 and #49 describe that loan. #76 counts inventory.
+Output: {"post_ids": [17, 49]}"""
+
+output_format = (
+    "Return only {\"post_ids\":[...]}. Use integer IDs, and return {\"post_ids\":[]} when no "
+    "post qualifies."
+)
 
 
 def build_prompt(sentence, posts):
@@ -51,19 +89,51 @@ Output:</query>"""
 
 
 def check_report(report, posts):
-    # TODO: write this function. The docstring at the top of this file is the contract.
-    # 1. Split the report with split_sentences.
-    # 2. For each sentence, find the ids of the posts that state the same fact. A sentence copied word
-    #    for word from a post is supported by that post: no LLM call is needed. Otherwise
-    #    build_prompt(sentence, posts), call
-    #    ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500}),
-    #    and read the answer with read_json. Ask for one key, post_ids (a list of ids from posts).
-    #    Ask again (up to 3 tries) if it is not such a list, then raise ValueError.
-    # 3. status is "supported" if post_ids is not empty, otherwise "not_found".
-    # 4. Return {"claims": [...]}, one dict for each sentence.
-    # A helper function such as check_sentence(sentence, posts) keeps check_report short.
-    raise NotImplementedError("check_report is not written yet")
+    sentences = split_sentences(report)
+    claims = []
+    for sentence in sentences:
+        post_ids = []
+        for post in posts:
+            if sentence.rstrip(".!?") in post["text"]:
+                post_ids.append(post["id"])
+        if not post_ids:
+            prompt = build_prompt(sentence, posts)
+            valid_ids = [post["id"] for post in posts]
+            attempts = 0
+            while attempts < 3:
+                attempts += 1
+                output = ollama.generate(
+                    model="llama3.2",
+                    prompt=prompt,
+                    format="json",
+                    options={"num_predict": 500}
+                )
+                answer = read_json(output.response)
+                candidate_ids = answer.get("post_ids")
 
+                if isinstance(candidate_ids, list):
+                    valid = True
+                    for post_id in candidate_ids:
+                        if type(post_id) is not int or post_id not in valid_ids:
+                            valid = False
+                            break
+                    if valid:
+                        post_ids = sorted(set(candidate_ids))
+                        break
+            else:
+                raise ValueError("The LLM did not return valid post_ids after 3 tries.")
+        if post_ids:
+            status = "supported"
+        else:
+            status = "not_found"
+
+        claims.append({
+            "claim": sentence,
+            "status": status,
+            "post_ids": post_ids
+        })
+
+    return {"claims": claims}
 
 if __name__ == "__main__":
     report = input("Report: ")

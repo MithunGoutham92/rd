@@ -1,28 +1,663 @@
 [
   {
-    "report": "40 families in Carrefour need clean water. A new clinic opened in Delmas.",
+    "report": "The first aid tent is beside the clock tower. Volunteers are handing out soap at the town hall.",
     "posts": [
       {
-        "id": 3,
-        "text": "We are 40 families in Carrefour with no clean water since the storm."
+        "id": 11,
+        "text": "The first aid tent is beside the clock tower."
       },
       {
-        "id": 5,
-        "text": "The road to Jacmel is open again."
+        "id": 12,
+        "text": "Volunteers are handing out soap at the town hall."
       }
     ],
     "claims": [
       {
         "status": "supported",
-        "post_ids": [
-          3
-        ]
+        "post_ids": [11]
+      },
+      {
+        "status": "supported",
+        "post_ids": [12]
+      }
+    ]
+  },
+  {
+    "report": "A fallen tree closed Otter Lane. A fallen tree closed Heron Lane.",
+    "posts": [
+      {
+        "id": 21,
+        "text": "Otter Lane is closed. We are still checking why."
+      },
+      {
+        "id": 22,
+        "text": "A fallen tree closed Heron Lane."
+      }
+    ],
+    "claims": [
+      {
+        "status": "not_found",
+        "post_ids": []
+      },
+      {
+        "status": "supported",
+        "post_ids": [22]
+      }
+    ],
+    "note": "Only the Heron Lane post gives a cause. The cause of the Otter Lane closure is unknown."
+  },
+  {
+    "report": "The shelter at Linden Hall has six beds available tonight.",
+    "posts": [
+      {
+        "id": 31,
+        "text": "We have six free beds tonight at the shelter in Linden Hall."
+      },
+      {
+        "id": 32,
+        "text": "At the Linden Hall shelter, 6 beds are still open for tonight."
+      },
+      {
+        "id": 33,
+        "text": "Tonight there are six beds available at the shelter in Maple Hall."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [31, 32]
+      }
+    ],
+    "note": "Two posts independently confirm the same bed count at Linden Hall. The third gives the same count for Maple Hall."
+  },
+  {
+    "report": "Drinking water is available at the fairground entrance. Bring a container to fill.",
+    "posts": [
+      {
+        "id": 41,
+        "text": "Drinking water is available at the fairground entrance. Bring a container to fill."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [41]
+      },
+      {
+        "status": "supported",
+        "post_ids": [41]
+      }
+    ]
+  },
+  {
+    "report": "A nurse is on duty at the mobile clinic. A doctor is on duty at the mobile clinic.",
+    "posts": [
+      {
+        "id": 51,
+        "text": "A nurse is on duty at the mobile clinic."
+      },
+      {
+        "id": 52,
+        "text": "Blankets are available in the clinic waiting room."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [51]
       },
       {
         "status": "not_found",
         "post_ids": []
       }
     ],
-    "note": "Sample case: change it or replace it with your own."
+    "note": "A nurse is confirmed. Neither post says whether a doctor is present."
+  },
+  {
+    "report": "Cyclists can use the Quarry Road underpass. Cars can use the Quarry Road underpass.",
+    "posts": [
+      {
+        "id": 61,
+        "text": "Cyclists can use the Quarry Road underpass. Cars are not allowed through it."
+      },
+      {
+        "id": 62,
+        "text": "Cars can use the bypass at Orchard Bend."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [61]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "The permission is limited to bicycles. The route open to cars is a different one."
+  },
+  {
+    "report": "The search team found the missing hikers. All the hikers have been taken back to town.",
+    "posts": [
+      {
+        "id": 71,
+        "text": "The search team found the missing hikers at the lookout. They are waiting there with the hikers for transport."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [71]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "Finding the hikers and bringing them back are two separate events."
+  },
+  {
+    "report": "The kitchen prepared 80 lunches. The bus crew collected 18 lunches from the kitchen.",
+    "posts": [
+      {
+        "id": 81,
+        "text": "The kitchen prepared 80 lunches."
+      },
+      {
+        "id": 82,
+        "text": "The bus crew collected 18 lunches from the kitchen."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [81]
+      },
+      {
+        "status": "supported",
+        "post_ids": [82]
+      }
+    ]
+  },
+  {
+    "report": "The showers at Plover Camp will open this Saturday.",
+    "posts": [
+      {
+        "id": 91,
+        "text": "The showers at Plover Camp will open this Saturday."
+      },
+      {
+        "id": 92,
+        "text": "Plover Camp's laundry room opened on Friday."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [91]
+      }
+    ]
+  },
+  {
+    "report": "Work lights are available at the repair shed. The work lights come with spare batteries.",
+    "posts": [
+      {
+        "id": 101,
+        "text": "Work lights are available at the repair shed."
+      },
+      {
+        "id": 102,
+        "text": "The supply desk has spare gloves for cleanup volunteers."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [101]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ]
+  },
+  {
+    "report": "Voice calls are working in Fern Hollow. Text messages are getting through in Fern Hollow.",
+    "posts": [
+      {
+        "id": 111,
+        "text": "In Fern Hollow we still cannot make phone calls, but our text messages are getting through."
+      }
+    ],
+    "claims": [
+      {
+        "status": "not_found",
+        "post_ids": []
+      },
+      {
+        "status": "supported",
+        "post_ids": [111]
+      }
+    ],
+    "note": "Voice calls and text messages have different service statuses."
+  },
+  {
+    "report": "The step-free entrance to the aid centre is on Mill Street. Wheelchairs are available at reception.",
+    "posts": [
+      {
+        "id": 121,
+        "text": "The step-free entrance to the aid centre is on Mill Street."
+      },
+      {
+        "id": 122,
+        "text": "Wheelchairs are available at reception."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [121]
+      },
+      {
+        "status": "supported",
+        "post_ids": [122]
+      }
+    ]
+  },
+  {
+    "report": "The Beacon Hall kitchen is serving breakfast.",
+    "posts": [
+      {
+        "id": 131,
+        "text": "The Beacon Hall kitchen is serving breakfast."
+      },
+      {
+        "id": 132,
+        "text": "We are handing out the morning meal in the kitchen at Beacon Hall."
+      },
+      {
+        "id": 133,
+        "text": "The Ridge Hall kitchen is preparing dinner."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [131, 132]
+      }
+    ],
+    "note": "An exact match and a paraphrase independently support the report; both IDs belong in the answer."
+  },
+  {
+    "report": "Pets can stay overnight at Clover Shelter. Pet food is available at Clover Shelter.",
+    "posts": [
+      {
+        "id": 141,
+        "text": "Clover Shelter welcomes people and their pets overnight. Please bring your pet's food because we do not stock any."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [141]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "Allowing pets does not imply that the shelter supplies their food."
+  },
+  {
+    "report": "The skating club donated coats to the dock workers. The dock workers donated coats to the skating club.",
+    "posts": [
+      {
+        "id": 151,
+        "text": "The skating club donated coats to the dock workers."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [151]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "The same groups and items appear in both sentences, but the donor and recipient are reversed."
+  },
+  {
+    "report": "The noticeboard at Willow Square has a list of missing items.",
+    "posts": [
+      {
+        "id": 161,
+        "text": "The list of missing items is posted on the noticeboard at Willow Square."
+      },
+      {
+        "id": 162,
+        "text": "Keys that have been found can be collected from the station desk."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [161]
+      }
+    ]
+  },
+  {
+    "report": "A sign language interpreter is at the Elm Centre help desk. The interpreter is available by video call.",
+    "posts": [
+      {
+        "id": 171,
+        "text": "A sign language interpreter is at the Elm Centre help desk."
+      },
+      {
+        "id": 172,
+        "text": "Video calls are available at the separate family contact booth."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [171]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "The second post describes a video service but never connects the interpreter to it."
+  },
+  {
+    "report": "Night buses will stop at Tide Street on Sunday.",
+    "posts": [
+      {
+        "id": 181,
+        "text": "Night buses will stop at Tide Street on Sunday, according to the timetable."
+      },
+      {
+        "id": 182,
+        "text": "The Sunday daytime bus uses Market Street instead."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [181]
+      }
+    ]
+  },
+  {
+    "report": "The supply team received twelve boxes of candles. The supply team received exactly twelve candles.",
+    "posts": [
+      {
+        "id": 191,
+        "text": "The supply team received twelve boxes of candles. We haven't counted the candles inside yet."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [191]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "Twelve counts boxes. The number of individual candles is unknown."
+  },
+  {
+    "report": "Families can collect bedding at the school office. Volunteers will deliver bedding to every home.",
+    "posts": [
+      {
+        "id": 201,
+        "text": "Bedding is ready for families to pick up at the school office."
+      },
+      {
+        "id": 202,
+        "text": "Volunteers are delivering letters about the cleanup schedule."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [201]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "The posts describe collection of bedding and delivery of letters. They do not announce home delivery of bedding."
+  },
+  {
+    "report": "Summit School held an evacuation drill. A real fire caused the evacuation.",
+    "posts": [
+      {
+        "id": 211,
+        "text": "Summit School held an evacuation drill. There was no fire."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [211]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "A real evacuation drill took place, but the post rules out an actual fire."
+  },
+  {
+    "report": "Two rescue boats reached Pebble Island.",
+    "posts": [
+      {
+        "id": 221,
+        "text": "Two rescue boats have reached Gull Island."
+      },
+      {
+        "id": 222,
+        "text": "A supply barge has reached Pebble Island."
+      }
+    ],
+    "claims": [
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "Boat type and number belong to one island, and the barge went to another. Neither post supports the combined claim."
+  },
+  {
+    "report": "The kiosk was closed at eight in the morning. The kiosk reopened at noon.",
+    "posts": [
+      {
+        "id": 231,
+        "text": "At eight in the morning the kiosk was still closed."
+      },
+      {
+        "id": 232,
+        "text": "The kiosk reopened at noon."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [231]
+      },
+      {
+        "status": "supported",
+        "post_ids": [232]
+      }
+    ]
+  },
+  {
+    "report": "A rescue team is searching the east marsh. A rescue team is searching the west marsh.",
+    "posts": [
+      {
+        "id": 241,
+        "text": "A rescue team is searching the east marsh."
+      },
+      {
+        "id": 242,
+        "text": "Birdwatchers spotted a loose canoe in the west marsh."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [241]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "The second post mentions the west marsh, but it does not place the rescue team there."
+  },
+  {
+    "report": "There are working charging sockets in the museum lobby.",
+    "posts": [
+      {
+        "id": 251,
+        "text": "You can charge phones in the museum lobby right now. The sockets there work."
+      },
+      {
+        "id": 252,
+        "text": "The sockets in the museum courtyard are out of order."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [251]
+      }
+    ]
+  },
+  {
+    "report": "A resident asked whether the pharmacy had reopened. The pharmacy has reopened.",
+    "posts": [
+      {
+        "id": 261,
+        "text": "Has the pharmacy reopened? I'm a resident trying to find out."
+      },
+      {
+        "id": 262,
+        "text": "The grocer across the street is open again."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [261]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "The resident's question is evidence that someone asked. It does not establish the answer."
+  },
+  {
+    "report": "The depot needs empty crates. The depot has spare buckets to give away.",
+    "posts": [
+      {
+        "id": 271,
+        "text": "Please send empty crates to the depot for our next shipment."
+      },
+      {
+        "id": 272,
+        "text": "The depot has spare buckets to give away."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [271]
+      },
+      {
+        "status": "supported",
+        "post_ids": [272]
+      }
+    ]
+  },
+  {
+    "report": "All three stairwells at the arts centre are closed. The west stairwell is closed.",
+    "posts": [
+      {
+        "id": 281,
+        "text": "At the arts centre, the east and south stairwells remain open. The west stairwell is closed."
+      }
+    ],
+    "claims": [
+      {
+        "status": "not_found",
+        "post_ids": []
+      },
+      {
+        "status": "supported",
+        "post_ids": [281]
+      }
+    ],
+    "note": "A closure affecting one stairwell does not apply to all three."
+  },
+  {
+    "report": "The field kitchen has been moved indoors.",
+    "posts": [
+      {
+        "id": 291,
+        "text": "If the wind picks up, we will move the field kitchen into the pavilion."
+      },
+      {
+        "id": 292,
+        "text": "The tables for the registration team have already been moved inside."
+      }
+    ],
+    "claims": [
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "A conditional plan for the kitchen and a completed move by another team do not confirm that the kitchen moved."
+  },
+  {
+    "report": "The parcel desk is open at Alder Station. Parcels can be collected until six. The parcel desk will reopen tomorrow.",
+    "posts": [
+      {
+        "id": 301,
+        "text": "The parcel desk is open at Alder Station."
+      },
+      {
+        "id": 302,
+        "text": "Parcels can be collected until six."
+      },
+      {
+        "id": 303,
+        "text": "Tomorrow's opening hours for the parcel desk are still undecided."
+      }
+    ],
+    "claims": [
+      {
+        "status": "supported",
+        "post_ids": [301]
+      },
+      {
+        "status": "supported",
+        "post_ids": [302]
+      },
+      {
+        "status": "not_found",
+        "post_ids": []
+      }
+    ],
+    "note": "Today's opening and collection deadline are confirmed. Tomorrow's reopening is still undecided."
   }
 ]
