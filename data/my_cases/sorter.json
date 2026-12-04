@@ -1,7 +1,134 @@
 [
   {
-    "post": "We are 40 families in Carrefour with no clean water since the storm.",
+    "post": "Three kids are trapped in the basement of the church on Rue Pavee after the walls came down. We can hear them.",
+    "need_type": "rescue"
+  },
+  {
+    "post": "My grandmother has been missing since the flood hit Jacmel on Tuesday. Nobody has seen her.",
+    "need_type": "rescue"
+  },
+  {
+    "post": "Water is up to the roof in Gonaives and a family is on top of their house waiting for a boat.",
+    "need_type": "rescue"
+  },
+  {
+    "post": "Men are still under the rubble of the market in Croix-des-Bouquets and they need water and doctors too.",
+    "need_type": "rescue",
+    "note": "Hard: names food_water and medical too, but rescue comes first."
+  },
+  {
+    "post": "Our team has two search dogs and a crane. Tell us where people are still buried and we will come.",
+    "need_type": "rescue",
+    "note": "Hard: an offer, not a request, but it is about rescue."
+  },
+  {
+    "post": "My father broke his leg when the wall fell and we cannot get him to a doctor.",
+    "need_type": "medical"
+  },
+  {
+    "post": "The hospital in Hinche is out of insulin and antibiotics.",
+    "need_type": "medical"
+  },
+  {
+    "post": "Many children in the camp at Petionville have diarrhea and fever. We also need tents and food.",
+    "need_type": "medical",
+    "note": "Hard: lists shelter and food_water too, but medical comes first."
+  },
+  {
+    "post": "I am a nurse and I can volunteer at any clinic in Port-au-Prince this week.",
+    "need_type": "medical",
+    "note": "Hard: an offer of help."
+  },
+  {
+    "post": "A pregnant woman in Leogane is in labor and there is no midwife here.",
+    "need_type": "medical"
+  },
+  {
+    "post": "We have had no drinking water in Cite Soleil for three days.",
+    "need_type": "food_water"
+  },
+  {
+    "post": "200 people in the school yard in Carrefour have not eaten since Sunday.",
+    "need_type": "food_water"
+  },
+  {
+    "post": "Our church can cook hot meals for 100 people every night. Where should we bring them?",
     "need_type": "food_water",
-    "note": "Sample case: change it or replace it with your own."
+    "note": "Hard: an offer of food."
+  },
+  {
+    "post": "We need rice, beans and clean water, and our house is gone so we sleep outside.",
+    "need_type": "food_water",
+    "note": "Hard: also shelter, but food_water comes first."
+  },
+  {
+    "post": "The well in our village in Sindh is full of flood water and nobody can drink from it.",
+    "need_type": "food_water",
+    "note": "Hard: mentions flood, but the need is drinking water."
+  },
+  {
+    "post": "Our house collapsed and we are sleeping on the street with our baby.",
+    "need_type": "shelter"
+  },
+  {
+    "post": "We need tents and tarps for 50 families in the field near Tabarre.",
+    "need_type": "shelter"
+  },
+  {
+    "post": "The roof blew off our home in the storm and the rain is coming in where the children sleep.",
+    "need_type": "shelter"
+  },
+  {
+    "post": "I have a spare room and can host a family of four in Cap-Haitien.",
+    "need_type": "shelter",
+    "note": "Hard: an offer of a place to stay."
+  },
+  {
+    "post": "Hundreds of families in Thatta are stranded with no camp to stay in. The road there is also broken.",
+    "need_type": "shelter",
+    "note": "Hard: also infrastructure, but shelter comes first."
+  },
+  {
+    "post": "The main road from Jacmel to Port-au-Prince is blocked by a landslide.",
+    "need_type": "infrastructure"
+  },
+  {
+    "post": "There has been no electricity in Delmas 33 since the earthquake.",
+    "need_type": "infrastructure"
+  },
+  {
+    "post": "The bridge over the river in Mirebalais is cracked and trucks cannot cross.",
+    "need_type": "infrastructure"
+  },
+  {
+    "post": "When will the phone network come back in Les Cayes? We cannot call anyone.",
+    "need_type": "infrastructure",
+    "note": "Hard: written as a question, but it is about a real infrastructure need."
+  },
+  {
+    "post": "The street lights on Avenue John Brown are down and it is dangerous at night.",
+    "need_type": "infrastructure"
+  },
+  {
+    "post": "Is it true that another earthquake is coming tonight?",
+    "need_type": "other",
+    "note": "Hard: sounds scary, but it is only a rumor question."
+  },
+  {
+    "post": "Thank you to everyone who sent help to our town. God bless you.",
+    "need_type": "other"
+  },
+  {
+    "post": "I have boxes of clothes and shoes to donate. Who can pick them up?",
+    "need_type": "other",
+    "note": "Hard: clothes are not one of the need types."
+  },
+  {
+    "post": "My son needs a school to go to now that his school is closed.",
+    "need_type": "other"
+  },
+  {
+    "post": "How can I send money to my family in Port-de-Paix?",
+    "need_type": "other"
   }
 ]

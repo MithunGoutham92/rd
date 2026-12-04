@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+/data/report.txt
+/data/review_notes.txt
+/data/.batch_checkpoint.json
