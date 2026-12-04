@@ -1,0 +1,158 @@
+{
+  "description": "Synthetic Phase 2 fixture. Message numbers are 1-based input positions, not assumed runtime post IDs.",
+  "total_messages": 52,
+  "groups": [
+    {
+      "id": "water",
+      "kind": "repeated",
+      "message_count": 20,
+      "message_numbers": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        32,
+        35,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "area": "WALMART",
+      "expected_facts": "40 people need clean drinking water after the storm; no other damage stated."
+    },
+    {
+      "id": "bridge",
+      "kind": "repeated",
+      "message_count": 15,
+      "message_numbers": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30,
+        33,
+        36,
+        39,
+        41,
+        43,
+        45,
+        47
+      ],
+      "area": "RIVERSIDE / ROUTE 2",
+      "expected_facts": "One Route 2 bridge collapsed after the storm; no explicit need stated."
+    },
+    {
+      "id": "shelter",
+      "kind": "repeated",
+      "message_count": 10,
+      "message_numbers": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        34,
+        37
+      ],
+      "area": "LINCOLN SCHOOL",
+      "expected_facts": "12 families need shelter tonight; their homes flooded."
+    },
+    {
+      "id": "insulin",
+      "kind": "single",
+      "message_count": 1,
+      "message_numbers": [
+        4
+      ],
+      "area": "WALMART",
+      "expected_facts": "One adult needs insulin within two hours; separate from water shortage."
+    },
+    {
+      "id": "oak_rescue",
+      "kind": "single",
+      "message_count": 1,
+      "message_numbers": [
+        8
+      ],
+      "area": "OAK LIBRARY",
+      "expected_facts": "Two people trapped on roof need rescue."
+    },
+    {
+      "id": "pine_damage",
+      "kind": "single",
+      "message_count": 1,
+      "message_numbers": [
+        12
+      ],
+      "area": "PINE CLINIC",
+      "expected_facts": "Storm broke clinic roof; do not invent medical needs or injuries."
+    },
+    {
+      "id": "no_place_food",
+      "kind": "single",
+      "message_count": 1,
+      "message_numbers": [
+        16
+      ],
+      "area": "PLACE NOT GIVEN",
+      "expected_facts": "Three people need food; no place given."
+    },
+    {
+      "id": "unusual_question",
+      "kind": "unusual",
+      "message_count": 1,
+      "message_numbers": [
+        20
+      ],
+      "area": null,
+      "expected_facts": "Tourism question; no stated disaster need or damage."
+    },
+    {
+      "id": "unusual_noise",
+      "kind": "unusual",
+      "message_count": 1,
+      "message_numbers": [
+        24
+      ],
+      "area": null,
+      "expected_facts": "Noise/emoji; no stated disaster fact."
+    },
+    {
+      "id": "unbelievable",
+      "kind": "unbelievable",
+      "message_count": 1,
+      "message_numbers": [
+        28
+      ],
+      "area": "HARBOR / ROUTE 9",
+      "expected_facts": "Alien-laser bridge claim: separate side note only; redact personal details."
+    }
+  ],
+  "checks": [
+    "Three repeated incidents must appear once each, with supporting-message counts 20, 15, and 10. Do not sum repeated quantities.",
+    "All four singleton incidents must survive; the Walmart insulin request must not merge with its water shortage.",
+    "The no-place food request belongs under PLACE NOT GIVEN; do not infer a named place from phone coordinates.",
+    "Keep needs and damage distinct and include only stated facts. Do not infer casualties, quantities, closure status, or exact addresses.",
+    "Handle both unusual messages without crashing or turning them into disaster facts.",
+    "Keep the alien claim out of the report and preserve it separately for coordinator/authority review, without endorsing it.",
+    "Names, phone numbers and email addresses must not appear in the report or side note. Keep sender information in internal posts storage.",
+    "Report must begin with a coordinator-review draft notice. Verify data/report.txt and the team-defined side-note output."
+  ]
+}
