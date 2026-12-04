@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import main
-from llm import fact_check, utils
+from llm import details, fact_check, utils
 
 
 class IntegrationTest(unittest.TestCase):
@@ -114,3 +114,25 @@ class FactCheckTest(unittest.TestCase):
         with patch.object(fact_check.ollama, "generate", return_value=response):
             checked = fact_check.check_report("Central Hospital needs water.", posts)
         self.assertEqual(checked["claims"][0]["post_ids"], [1])
+
+
+class DetailsTest(unittest.TestCase):
+    def test_retry_requests_schema_and_can_recover_a_numeric_amount(self):
+        post = "8 rescue personnel in the Central Hospital parking lot are thirsty."
+        malformed = {
+            "kind": "request",
+            "places": ["Central Hospital parking lot"],
+            "needs": ["drinking water"],
+            "amounts": [8],
+            "times": [],
+        }
+        corrected = {**malformed, "amounts": ["8 rescue personnel"]}
+        results = [SimpleNamespace(response=json.dumps(answer)) for answer in (malformed, corrected)]
+        with patch.object(details.ollama, "generate", side_effect=results) as model:
+            self.assertEqual(details.extract_details(post), corrected)
+
+        first, retry = model.call_args_list
+        schema = retry.kwargs["format"]
+        self.assertEqual(schema["required"], ["kind", "places", "needs", "amounts", "times"])
+        self.assertEqual(schema["properties"]["amounts"]["items"]["type"], "string")
+        self.assertNotEqual(first.kwargs["prompt"], retry.kwargs["prompt"])
