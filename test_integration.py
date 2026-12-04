@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import main
-from llm import details, fact_check, report_writer, utils
+from llm import details, fact_check, privacy, report_writer, utils
 
 
 class IntegrationTest(unittest.TestCase):
@@ -104,6 +104,7 @@ class IntegrationTest(unittest.TestCase):
             (root / "posts.json").write_text("[]", encoding="utf-8")
             post = {"id": 1, "route": "unusual"}
             with (
+                patch.object(main, "DATA_FOLDER", root),
                 patch.object(utils, "DATA_FOLDER", root),
                 patch.object(main, "load_messages", return_value=[{"message": "Hello"}]),
                 patch.object(main, "process_message", return_value=post),
@@ -175,3 +176,42 @@ class ReportWriterTest(unittest.TestCase):
             claims = report_writer.write_incident("Central Hospital", ["Central Hospital needs water."])
         self.assertEqual(claims, {"needs": ["Central Hospital needs water."], "damage": []})
         self.assertEqual(model.call_args.kwargs["format"]["required"], ["needs", "damage"])
+
+
+class BatchResumeTest(unittest.TestCase):
+    def test_retry_resumes_with_first_unsaved_message(self):
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "posts.json").write_text("[]", encoding="utf-8")
+            first = {"message": "Water needed."}
+            second = {"message": "Road blocked."}
+            saved = {"id": 1}
+            with (
+                patch.object(main, "DATA_FOLDER", root),
+                patch.object(utils, "DATA_FOLDER", root),
+                patch.object(main, "load_messages", return_value=[first, second]),
+                patch.object(main, "process_message", side_effect=[saved, ValueError("privacy failed")]) as process,
+                patch.object(main, "generate_reports") as report,
+                patch("builtins.print"),
+            ):
+                with self.assertRaisesRegex(ValueError, "Message 2"):
+                    main.run_batch(root / "messages.json")
+                process.reset_mock(side_effect=True)
+                process.return_value = {"id": 2}
+                main.run_batch(root / "messages.json")
+
+            self.assertEqual(process.call_count, 1)
+            self.assertEqual(process.call_args.args[0], second)
+            report.assert_called_once_with([saved, {"id": 2}])
+            self.assertFalse((root / main.CHECKPOINT_FILE).exists())
+
+
+class PrivacyRetryTest(unittest.TestCase):
+    def test_fallback_redacts_contact_and_preserves_hospital(self):
+        answers = [{}, {}, {"names": ["Maya Chen"]}, {"phones": []},
+                   {"emails": []}, {"places": ["Central Hospital"]}]
+        responses = [SimpleNamespace(response=json.dumps(answer)) for answer in answers]
+        with patch.object(privacy.ollama, "generate", side_effect=responses):
+            result = privacy.redact("About 30 patients at Central Hospital are thirsty. Contact: Maya Chen.")
+        self.assertIn("Central Hospital", result["redacted_text"])
+        self.assertNotIn("Maya Chen", result["redacted_text"])

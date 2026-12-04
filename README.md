@@ -96,7 +96,8 @@ with `data/posts.json` containing `[]` and run:
 python3 main.py data/integration_cases.json
 ```
 
-The batch saves the processed messages before writing the reports. If report
+Rerun the same batch command to resume an interrupted input. The batch saves
+the processed messages before writing the reports. If report
 generation needs to be retried, run `python3 main.py --report-only`.
 
 The test file contains 52 synthetic messages. In `data/report.txt`, look for

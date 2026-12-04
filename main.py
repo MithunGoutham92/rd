@@ -1,9 +1,11 @@
 """Run ReliefDesk interactively or process a JSON file of relief messages."""
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from llm.details import extract_details
 from llm.duplicates import find_duplicate
@@ -17,6 +19,7 @@ from llm.utils import DATA_FOLDER, load_data, save_data
 UNKNOWN_AREA = "Place not given"
 REPORT_FILE = "report.txt"
 REVIEW_FILE = "review_notes.txt"
+CHECKPOINT_FILE = ".batch_checkpoint.json"
 
 
 def area_name(post):
@@ -165,19 +168,44 @@ def load_messages(path):
     return records
 
 
+def save_checkpoint(path, source_hash, posts):
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temp:
+        temp_path = Path(temp.name)
+        try:
+            json.dump({"source": source_hash, "posts": posts}, temp, ensure_ascii=False)
+            temp.flush()
+            temp_path.replace(path)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+
 def run_batch(path):
     records = load_messages(path)
-    posts = load_data("posts.json")
-    if posts:
-        raise ValueError("Batch runs require an empty data/posts.json ([]). Use a test copy.")
+    if load_data("posts.json"):
+        raise ValueError("There are saved posts. Use --report-only, or start a new batch in an empty test copy.")
+
+    checkpoint = DATA_FOLDER / CHECKPOINT_FILE
+    source_hash = hashlib.sha256(json.dumps(records, sort_keys=True).encode("utf-8")).hexdigest()
+    posts = []
+    if checkpoint.exists():
+        saved = json.loads(checkpoint.read_text(encoding="utf-8"))
+        if saved["source"] != source_hash:
+            raise ValueError("The saved batch belongs to a different input. Resume with that input or use a new test copy.")
+        posts = saved["posts"]
+
     print(f"Loaded {len(records)} messages from {path.name}.", flush=True)
-    for index, record in enumerate(records, 1):
-        print(f"Processing message {index}/{len(records)}...", flush=True)
+    if posts:
+        print(f"Resuming after {len(posts)} saved messages.", flush=True)
+    for index in range(len(posts), len(records)):
+        print(f"Processing message {index + 1}/{len(records)}...", flush=True)
         try:
-            posts.append(process_message(record, posts))
+            posts.append(process_message(records[index], posts))
         except (ValueError, ConnectionError, NotImplementedError) as error:
-            raise ValueError(f"Message {index} could not be processed. {error}") from error
+            raise ValueError(f"Message {index + 1} could not be processed. {error}") from error
+        save_checkpoint(checkpoint, source_hash, posts)
+
     save_data("posts.json", posts)
+    checkpoint.unlink(missing_ok=True)
     print(f"Saved {len(posts)} messages to data/posts.json.", flush=True)
     generate_reports(posts)
 
