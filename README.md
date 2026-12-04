@@ -96,6 +96,9 @@ with `data/posts.json` containing `[]` and run:
 python3 main.py data/integration_cases.json
 ```
 
+The batch saves the processed messages before writing the reports. If report
+generation needs to be retried, run `python3 main.py --report-only`.
+
 The test file contains 52 synthetic messages. In `data/report.txt`, look for
 three repeated incidents with 20, 15, and 10 messages and four single incidents.
 Check that the reported needs and damage match the cited messages. Two unrelated

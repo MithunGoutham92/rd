@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import main
-from llm import details, fact_check, utils
+from llm import details, fact_check, report_writer, utils
 
 
 class IntegrationTest(unittest.TestCase):
@@ -22,9 +22,9 @@ class IntegrationTest(unittest.TestCase):
         ]
         senders = ["555-0142", "555-0143", "555-0144", "555-0145", "555-0146"]
         draft = [
-            "Needs: Central Hospital needs water. A clinic opened there.\n"
-            "Damage: Its stairwell collapsed.",
-            "Needs: Lincoln School needs food.",
+            {"needs": ["Central Hospital needs water. A clinic opened there."],
+             "damage": ["Its stairwell collapsed."]},
+            {"needs": ["Lincoln School needs food."], "damage": []},
         ]
 
         def classify(text):
@@ -73,7 +73,7 @@ class IntegrationTest(unittest.TestCase):
                 patch.object(main, "find_duplicate", side_effect=[
                     {"duplicate_of": None}, {"duplicate_of": 1}, {"duplicate_of": None}
                 ]),
-                patch.object(main, "write_section", side_effect=draft) as writer,
+                patch.object(main, "write_incident", side_effect=draft) as writer,
                 patch.object(main, "check_report", side_effect=check),
                 patch.object(fact_check.ollama, "generate") as model,
                 patch("builtins.print"),
@@ -86,7 +86,7 @@ class IntegrationTest(unittest.TestCase):
             notes = (root / main.REVIEW_FILE).read_text(encoding="utf-8")
             self.assertEqual([post["sender"] for post in posts], senders)
             self.assertEqual(posts[1]["duplicate_of"], 1)
-            writer.assert_any_call("CENTRAL HOSPITAL", messages[:2], labeled=True)
+            writer.assert_any_call("CENTRAL HOSPITAL", messages[:2])
             self.assertIn("2 messages: #1, #2", report)
             self.assertIn("1 message: #3", report)
             self.assertIn("Damage: Its stairwell collapsed. (#2)", report)
@@ -96,6 +96,32 @@ class IntegrationTest(unittest.TestCase):
             self.assertIn("#5: A mountain-sized wave hit town.", notes)
             self.assertNotIn("Maya Chen", notes)
             self.assertNotIn(senders[-1], notes)
+
+
+    def test_report_failure_leaves_saved_posts_for_a_report_only_retry(self):
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "posts.json").write_text("[]", encoding="utf-8")
+            post = {"id": 1, "route": "unusual"}
+            with (
+                patch.object(utils, "DATA_FOLDER", root),
+                patch.object(main, "load_messages", return_value=[{"message": "Hello"}]),
+                patch.object(main, "process_message", return_value=post),
+                patch.object(main, "write_reports", side_effect=ValueError("writer failed")),
+                patch("builtins.print"),
+            ):
+                with self.assertRaisesRegex(ValueError, "writer failed"):
+                    main.run_batch(root / "messages.json")
+
+            with (
+                patch.object(utils, "DATA_FOLDER", root),
+                patch.object(main, "write_reports") as writer,
+                patch.object(main, "process_message") as process,
+                patch("builtins.print"),
+            ):
+                main.main(["--report-only"])
+            writer.assert_called_once_with([post], progress=True)
+            process.assert_not_called()
 
 
 class FactCheckTest(unittest.TestCase):
@@ -136,3 +162,16 @@ class DetailsTest(unittest.TestCase):
         self.assertEqual(schema["required"], ["kind", "places", "needs", "amounts", "times"])
         self.assertEqual(schema["properties"]["amounts"]["items"]["type"], "string")
         self.assertNotEqual(first.kwargs["prompt"], retry.kwargs["prompt"])
+
+
+class ReportWriterTest(unittest.TestCase):
+    def test_structured_report_keeps_valid_claim_when_another_claim_is_invalid(self):
+        answer = {
+            "needs": ["Central Hospital needs water.", "[NAME] needs water."],
+            "damage": ["300 bridges collapsed."],
+        }
+        response = SimpleNamespace(response=json.dumps(answer))
+        with patch.object(report_writer.ollama, "generate", return_value=response) as model:
+            claims = report_writer.write_incident("Central Hospital", ["Central Hospital needs water."])
+        self.assertEqual(claims, {"needs": ["Central Hospital needs water."], "damage": []})
+        self.assertEqual(model.call_args.kwargs["format"]["required"], ["needs", "damage"])

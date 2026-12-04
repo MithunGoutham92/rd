@@ -10,14 +10,13 @@ from llm.duplicates import find_duplicate
 from llm.fact_check import check_report
 from llm.language import process_post
 from llm.privacy import redact
-from llm.report_writer import write_section
+from llm.report_writer import write_incident
 from llm.sorter import classify_post
 from llm.utils import DATA_FOLDER, load_data, save_data
 
 UNKNOWN_AREA = "Place not given"
 REPORT_FILE = "report.txt"
 REVIEW_FILE = "review_notes.txt"
-REPORT_LABEL = re.compile(r"^(Needs|Damage):\s*", re.IGNORECASE)
 
 
 def area_name(post):
@@ -88,25 +87,18 @@ def group_by_area(posts):
 def verified_section(area, incident):
     evidence = [{"id": post["id"], "text": post["text"]} for post in incident]
     texts = list(dict.fromkeys(post["text"] for post in evidence))
-    section = write_section(area, texts, labeled=True)
+    section = write_incident(area, texts)
     lines = {"Needs": [], "Damage": []}
     seen = set()
-    for line in section.splitlines():
-        label = REPORT_LABEL.match(line.strip())
-        if not label:
-            continue
-        sentence = line.strip()[label.end():]
-        for claim in check_report(sentence, evidence)["claims"]:
-            if claim["status"] != "supported":
-                continue
-            claim_text = claim["claim"]
-            if re.search(r"\[(?:NAME|PHONE|EMAIL)\]", claim_text, re.IGNORECASE):
-                continue
-            if claim_text.casefold() in seen:
-                continue
-            seen.add(claim_text.casefold())
-            ids = ", ".join(f"#{post_id}" for post_id in claim["post_ids"])
-            lines[label[1].capitalize()].append(f"{claim_text} ({ids})")
+    for category, sentences in section.items():
+        for sentence in sentences:
+            for claim in check_report(sentence, evidence)["claims"]:
+                claim_text = claim["claim"]
+                if claim["status"] != "supported" or claim_text.casefold() in seen:
+                    continue
+                seen.add(claim_text.casefold())
+                ids = ", ".join(f"#{post_id}" for post_id in claim["post_ids"])
+                lines[category.capitalize()].append(f"{claim_text} ({ids})")
     return lines
 
 
@@ -122,13 +114,22 @@ def build_report(posts=None, *, progress=False):
         area_lines = []
         for incident in incidents:
             incident_number += 1
-            if progress:
-                print(f"Checking incident {incident_number}/{total_incidents}...", flush=True)
-            section = verified_section(area, incident)
-            if not any(section.values()):
-                continue
-            ids = ", ".join(f"#{post['id']}" for post in incident)
             count = len(incident)
+            ids = ", ".join(f"#{post['id']}" for post in incident)
+            incident_label = f"{area}, {count} message(s), {ids}"
+            if progress:
+                print(
+                    f"Checking incident {incident_number}/{total_incidents} ({incident_label})...",
+                    flush=True,
+                )
+            try:
+                section = verified_section(area, incident)
+            except ValueError as error:
+                raise ValueError(f"Incident {incident_number} ({incident_label}): {error}") from error
+            if not any(section.values()):
+                if progress:
+                    print("  No verified needs or damage for this group.", flush=True)
+                continue
             label = "message" if count == 1 else "messages"
             area_lines.append(f"{count} {label}: {ids}")
             for category, claims in section.items():
@@ -176,10 +177,15 @@ def run_batch(path):
             posts.append(process_message(record, posts))
         except (ValueError, ConnectionError, NotImplementedError) as error:
             raise ValueError(f"Message {index} could not be processed. {error}") from error
+    save_data("posts.json", posts)
+    print(f"Saved {len(posts)} messages to data/posts.json.", flush=True)
+    generate_reports(posts)
+
+
+def generate_reports(posts):
     print("Writing and fact-checking the situation report...", flush=True)
     write_reports(posts, progress=True)
-    save_data("posts.json", posts)
-    print(f"Processed {len(posts)} messages. See data/{REPORT_FILE} and data/{REVIEW_FILE}.")
+    print(f"See data/{REPORT_FILE} and data/{REVIEW_FILE}.")
 
 
 def run(command):
@@ -195,10 +201,16 @@ def run(command):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", type=Path, help="JSON file containing relief messages")
+    parser.add_argument("--report-only", action="store_true", help="generate reports from the saved message log")
     args = parser.parse_args(argv)
-    if args.input is not None:
+    if args.input is not None and args.report_only:
+        parser.error("--report-only uses saved posts and cannot be combined with an input file")
+    if args.input is not None or args.report_only:
         try:
-            run_batch(args.input)
+            if args.report_only:
+                generate_reports(load_data("posts.json"))
+            else:
+                run_batch(args.input)
         except (OSError, ValueError, ConnectionError) as error:
             parser.exit(1, f"{parser.prog}: {error}\n")
         return
