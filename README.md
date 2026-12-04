@@ -87,6 +87,23 @@ Before you hand in, check that your assistant works as it should. Cidney will ev
 
 Cidney then reads your `data/report.txt` and your side note. Start the run with `data/posts.json` as an empty list (`[]`).
 
+### Run the team’s batch test
+
+With Ollama running and the `llama3.2` model installed, start from a test checkout
+with `data/posts.json` containing `[]` and run:
+
+```sh
+python3 main.py data/integration_cases.json
+```
+
+The test file contains 52 synthetic messages. In `data/report.txt`, look for
+three repeated incidents with 20, 15, and 10 messages and four single incidents.
+Check that the reported needs and damage match the cited messages. Two unrelated
+messages should add no relief claims. The extraordinary report should appear
+in `data/review_notes.txt`, the separate side note for authorities. Check both
+files for personal details. The message log in `data/posts.json` keeps the sender
+for human follow-up.
+
 ## Rubric
 **Peer evaluation (50%):** you will evaluate each of your teammates (not yourself) through the following questions.
 Your responses are confidential and will never be shared with teammates under any circumstance.

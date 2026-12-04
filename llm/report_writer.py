@@ -109,7 +109,7 @@ def _valid_section(section, post_texts):
     return True
 
 
-def write_section(area_name, post_texts):
+def write_section(area_name, post_texts, *, labeled=False):
     if not isinstance(area_name, str) or not area_name.strip():
         raise ValueError("area_name must be a non-empty string")
     if not isinstance(post_texts, list) or not post_texts:
@@ -118,6 +118,15 @@ def write_section(area_name, post_texts):
         raise ValueError("each post must be a non-empty string")
 
     prompt = build_prompt(area_name, post_texts)
+    if labeled:
+        prompt += (
+            "\nPut each factual sentence on its own line inside the section string. "
+            "Start each line with Needs: for requests or people needing help, "
+            "or Damage: for physical damage and outages. Include distinct facts "
+            "from later messages. Copy a source sentence when it already reads clearly. "
+            "Keep any quantities with their original facts. "
+            "Use the same JSON object with line breaks escaped inside the string."
+        )
     last_problem = ""
 
     for attempt in range(3):
@@ -142,7 +151,11 @@ def write_section(area_name, post_texts):
             section = None
 
         if _valid_section(section, post_texts):
-            return section.strip()
+            if not labeled or section.strip() == _NOTHING or all(
+                re.match(r"^(Needs|Damage):\s*\S", line.strip(), flags=re.IGNORECASE)
+                for line in section.splitlines() if line.strip()
+            ):
+                return section.strip()
 
         if isinstance(section, str) and _NOTHING.lower() in section.lower():
             last_problem = (
@@ -152,7 +165,7 @@ def write_section(area_name, post_texts):
         else:
             last_problem = (
                 "The answer was empty, invalid, contained redaction placeholders, "
-                "or introduced numbers not present in the source posts."
+                "or introduced numbers not present in the source posts. Use any requested line labels."
             )
 
     raise ValueError("Could not generate a usable report section after 3 tries")
