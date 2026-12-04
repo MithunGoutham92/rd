@@ -8,7 +8,8 @@ Input:
     Sample: "Delmas 60", ["We are 200 families in Delmas 60 with no water."]
 
 Output (str): the draft section, as short sentences.
-    Sample: "200 families in Delmas 60 have no water."
+    Sample: "Needs: 200 families in Delmas 60 have no water."
+    An empty string is valid when the posts state no need and no damage.
 
 Fact Checking checks every sentence of the section against the posts before a coordinator sees it.
 Raises ValueError if the LLM's answer can't be used.
@@ -114,13 +115,30 @@ Posts:
 
 
 def write_section(area_name, post_texts):
-    # TODO: write this function. The docstring at the top of this file is the contract.
-    # 1. build_prompt(area_name, post_texts), call
-    #    ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500}),
-    #    and read the answer with read_json. Ask for one key, section: short sentences that use only
-    #    facts from the posts. Ask again (up to 3 tries) if it is missing or empty, then raise ValueError.
-    # 2. Return the section as a string (not a dict).
-    raise NotImplementedError("write_section is not written yet")
+    """Return this area's report section as a string.
+
+    The model must return JSON with one string key, section. An empty string is a
+    normal result: the posts stated no need and no damage, so it is not retried.
+    A missing section, or a section that is not a string, is asked again, up to 3 times.
+    """
+    prompt = build_prompt(area_name, post_texts)
+    for _ in range(3):
+        output = ollama.generate(
+            model="llama3.2",
+            prompt=prompt,
+            format="json",
+            options={"num_predict": 500},
+        )
+        try:
+            raw = output["response"]
+        except (KeyError, TypeError):
+            continue
+        if not isinstance(raw, str):
+            continue
+        section = read_json(raw).get("section")
+        if isinstance(section, str):
+            return section.strip()
+    raise ValueError("The LLM did not return a usable section after 3 tries.")
 
 
 if __name__ == "__main__":

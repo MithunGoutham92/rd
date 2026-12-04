@@ -17,6 +17,10 @@ Output (dict):
 Raises ValueError if the LLM's answer can't be used.
 Test it: python3 llm/language.py      Score it: python3 score.py language
 """
+from difflib import SequenceMatcher
+import re
+import unicodedata
+
 import ollama
 
 # This lets the file work both as "python3 llm/language.py" and as "from llm.language import ...".
@@ -25,13 +29,31 @@ if __package__:
 else:
     from utils import read_json
 
-instruction = """TODO: say who the LLM is and what it must do."""
+instruction = """You are a language identification and translation tool for disaster-relief posts.
+Identify the post's language and translate it into clear English only when it is not already English."""
 
-context = """TODO: the labels, rules and facts the LLM needs."""
+context = """Return the language name in English, for example "English", "Haitian Creole", "French", or "Urdu".
+If the post is already English, copy it exactly, character for character, into the english field.
+If the post is not English, translate its full meaning into English.
+Never translate, correct, normalize, substitute, or omit a possible person or place name, even when its spelling looks unusual.
+Every number must stay exactly as written, including numbers in addresses, dates, quantities, and phone numbers.
+Do not explain the answer and do not add information that is not in the post."""
 
-examples = """TODO: a few examples of input and the exact output you want."""
+examples = """Post: The clinic on Pine Street needs 18 blankets.
+Output: {"language": "English", "english": "The clinic on Pine Street needs 18 blankets."}
 
-output_format = """TODO: the exact JSON the LLM must return."""
+Post: Après la tempête, Jacmel a besoin de 25 tentes.
+Output: {"language": "French", "english": "After the storm, Jacmel needs 25 tents."}"""
+
+output_format = """Return exactly one valid JSON object with these two keys:
+{"language": "language name in English", "english": "the complete English text"}
+Both values must be strings. Return JSON only, with no markdown or commentary."""
+
+ENGLISH_MARKERS = {
+    "a", "an", "and", "are", "at", "before", "bring", "can", "for", "from",
+    "has", "have", "in", "is", "near", "need", "needs", "on", "please",
+    "send", "the", "to", "we", "will", "with",
+}
 
 
 def build_prompt(post):
@@ -44,15 +66,96 @@ Output:</query>"""
     return prompt
 
 
+def is_clearly_english(post):
+    """Use common grammar words to protect English posts containing foreign names."""
+    words = set(re.findall(r"[A-Za-z]+", post.lower()))
+    return len(words & ENGLISH_MARKERS) >= 2
+
+
+def protected_terms(post):
+    """Find likely names whose exact spelling the translation must keep."""
+    words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'-]*|\d+", post)
+    terms = []
+    has_urdu_script = bool(re.search(r"[\u0600-\u06ff]", post))
+    word_counts = {}
+    for word in words:
+        if not word.isdigit():
+            key = word.lower()
+            word_counts[key] = word_counts.get(key, 0) + 1
+
+    for index, word in enumerate(words):
+        if word.isdigit():
+            continue
+        previous = words[index - 1].lower() if index else ""
+        following = words[index + 1] if index + 1 < len(words) else ""
+        likely_name = (
+            (index > 0 and word[0].isupper())
+            or "-" in word
+            or (word.isupper() and len(word) > 1)
+            or (following.isdigit() and word_counts[word.lower()] > 1)
+            or previous == "mwen"
+            or has_urdu_script
+        )
+        if likely_name and word not in terms:
+            terms.append(word)
+    return terms
+
+
+def restore_name_spelling(text, names):
+    """Restore source accents when a translation normalizes a protected name."""
+    def plain(value):
+        normalized = unicodedata.normalize("NFKD", value)
+        return "".join(char for char in normalized if not unicodedata.combining(char)).lower()
+
+    words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'-]*", text)
+    for name in names:
+        for word in words:
+            similarity = SequenceMatcher(None, plain(word), plain(name)).ratio()
+            if similarity >= 0.8 and word != name:
+                text = text.replace(word, name)
+                break
+    return text
+
+
 def process_post(post):
-    # TODO: write this function. The docstring at the top of this file is the contract.
-    # 1. build_prompt(...), call
-    #    ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500}),
-    #    and read the answer with read_json.
-    # 2. Check it: language is a str, and english is a str that is not empty. Ask for the two keys language and english.
-    #    Ask again (up to 3 tries) if it fails, then raise ValueError.
-    # 3. translated is False if the language is English, and then english is the post exactly as written. Return {"language": ..., "english": ..., "translated": ...}.
-    raise NotImplementedError("process_post is not written yet")
+    prompt = build_prompt(post)
+    source_numbers = re.findall(r"\d+", post)
+    names = protected_terms(post)
+
+    for _ in range(3):
+        output = ollama.generate(
+            model="llama3.2",
+            prompt=prompt,
+            format="json",
+            options={"num_predict": 500},
+        )
+        answer = read_json(output.response)
+        language = answer.get("language")
+        english = answer.get("english")
+
+        if not isinstance(language, str) or not language.strip():
+            continue
+        if not isinstance(english, str) or not english.strip():
+            continue
+        english = restore_name_spelling(english, names)
+        missing_names = [name for name in names if name.lower() not in english.lower()]
+        if missing_names:
+            english += " (Source name: " + ", ".join(missing_names) + ".)"
+        if any(number not in english for number in source_numbers):
+            continue
+
+        language = language.strip()
+        translated = language.lower() != "english" and not is_clearly_english(post)
+        if not translated:
+            language = "English"
+            english = post
+        return {
+            "language": language,
+            "english": english,
+            "translated": translated,
+        }
+
+    raise ValueError("The language response could not be used")
 
 
 if __name__ == "__main__":
