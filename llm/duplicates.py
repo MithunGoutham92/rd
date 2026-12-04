@@ -476,6 +476,30 @@ def strong_match(text, old_text, places, kind):
     )
 
 
+def same_water_request(text, previous, places):
+    """Compare water requests for an identifiable group at the same site."""
+    normalized = [normalize_text(source) for source in (text, previous)]
+    if not all("need water" in source for source in normalized):
+        return False
+    first, second = (set(source.split()) for source in normalized)
+    if first & RISK or second & RISK:
+        return False
+    roles = ROLES | {"families", "residents", "people"}
+    shared_roles = first & second & roles
+    if len(shared_roles) != 1:
+        return False
+    _, first_counts = signature(text, places)
+    _, second_counts = signature(previous, places)
+    if first_counts and second_counts and first_counts != second_counts:
+        return False
+    # Without a matching explicit count, require a shared location or condition
+    # more specific than both messages merely naming the same kind of recipient.
+    return bool(
+        first_counts and first_counts == second_counts
+        or first & second & {"trapped", "parking_lot", "outside", "roof", "basement"}
+    )
+
+
 def similarity(text, old_text):
 
     # Calculate Jaccard similarity.
@@ -743,6 +767,14 @@ def find_duplicate(text, need_type, kind, places, posts):
         return {
             "duplicate_of": None
         }
+
+    if kind == "request" and need_type == "food_water":
+        water_matches = [
+            post for post in candidates
+            if same_water_request(text, post["text"], places + post["places"])
+        ]
+        if len(water_matches) == 1:
+            return {"duplicate_of": water_matches[0]["id"]}
 
     # Step 5: Rank uncertain candidates.
 

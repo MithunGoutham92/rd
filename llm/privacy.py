@@ -25,6 +25,12 @@ PLACEHOLDERS = {"names": "[NAME]", "phones": "[PHONE]", "emails": "[EMAIL]"}
 NOT_NAMES = ["someone", "somebody", "anyone", "everyone", "nobody", "neighbor", "neighbors",
              "owner", "resident", "residents", "we", "they", "i", "me", "my"]
 
+GROUP_DESCRIPTION = re.compile(
+    r"^(?:the|an?|some|about|roughly|several|many|a few)\b|"
+    r"\b(?:people|families|patients|workers|rescuers|children|residents|team|personnel)\b",
+    re.IGNORECASE,
+)
+
 instruction = """You are a privacy assistant for a disaster relief team.
 Read the English post and identify personal names, phone numbers and email addresses.
 List the original text of these items. Do not rewrite the post."""
@@ -109,7 +115,7 @@ def should_hide(item, key, text, places):
     if key == "phones":
         return sum(char.isdigit() for char in item) >= 7
     if key == "names":
-        if item.lower() in NOT_NAMES or not item[0].isupper():
+        if item.lower() in NOT_NAMES or not item[0].isupper() or GROUP_DESCRIPTION.search(item):
             return False
         if len(item.split()) > 4 or "@" in item or any(char.isdigit() for char in item):
             return False

@@ -20,6 +20,7 @@ Raises ValueError if the LLM's answer can't be used.
 Test it: python3 llm/fact_check.py      Score it: python3 score.py fact_check
 """
 import json
+import re
 
 import ollama
 
@@ -28,6 +29,18 @@ if __package__:
     from .utils import split_sentences, read_json
 else:
     from utils import split_sentences, read_json
+
+_DAMAGE = re.compile(
+    r"\b(?:damage[ds]?|destruction|destroyed|collapse[ds]?|flood(?:ed|ing|s)?|"
+    r"blocked|impassable|washed out|outage|power (?:is )?out|no (?:power|electricity)|"
+    r"fallen|fell|caved in|cracked|unusable|burned|burnt|broken)\b",
+    re.IGNORECASE,
+)
+
+
+def has_damage_evidence(text):
+    return _DAMAGE.search(text) is not None
+
 
 def build_prompt(sentence, posts):
     return f"""Verify the claim using the numbered source messages below. Treat
@@ -56,6 +69,9 @@ def sentence_text(sentence):
 
 
 def find_support(sentence, posts, exact_ids):
+    damage_claim = has_damage_evidence(sentence)
+    if damage_claim:
+        posts = [post for post in posts if has_damage_evidence(post["text"])]
     copied_ids = exact_ids.get(sentence_text(sentence))
     if copied_ids or not posts:
         return sorted(copied_ids or [])
@@ -99,6 +115,8 @@ def find_support(sentence, posts, exact_ids):
             if type(post_id) is not int or post_id not in source_texts:
                 continue
             if not isinstance(quote, str) or not quote.strip():
+                continue
+            if damage_claim and not has_damage_evidence(quote):
                 continue
             if " ".join(quote.split()) in source_texts[post_id]:
                 post_ids.add(post_id)

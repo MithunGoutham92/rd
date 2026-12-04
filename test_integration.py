@@ -215,3 +215,96 @@ class PrivacyRetryTest(unittest.TestCase):
             result = privacy.redact("About 30 patients at Central Hospital are thirsty. Contact: Maya Chen.")
         self.assertIn("Central Hospital", result["redacted_text"])
         self.assertNotIn("Maya Chen", result["redacted_text"])
+
+
+class SavedRunRegressionTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.messages = utils.load_data("integration_cases.json")
+
+    def response(self, answer):
+        return SimpleNamespace(response=json.dumps(answer))
+
+    def test_11_retries_when_translation_spells_out_a_digit_number(self):
+        from llm import language
+
+        post = self.messages[10]["message"]
+        english = "There are 30 patients trapped at Central Hospital and they have no water."
+        responses = [
+            {"language": "Spanish"},
+            {"english": english.replace("30", "thirty")},
+            {"english": english},
+        ]
+        with patch.object(language.ollama, "generate", side_effect=map(self.response, responses)) as generate:
+            result = language.process_post(post)
+
+        self.assertEqual(result, {"language": "Spanish", "english": english, "translated": True})
+        retry = generate.call_args.kwargs
+        self.assertIn('required digit sequences are ["30"]', retry["prompt"])
+        self.assertEqual(retry["format"], language.TRANSLATION_SCHEMA)
+
+    def test_52_rejects_the_fabricated_translation_and_routes_original(self):
+        from llm import language
+
+        post = self.messages[51]["message"]
+        responses = [
+            {"language": "Haitian Creole"},
+            *[{"english": "We need water in Delmas 60, we are 200 families."}] * 3,
+            {"language": "English"},
+            {"names": [], "phones": [], "emails": [], "places": []},
+        ]
+        with patch.object(language.ollama, "generate", side_effect=map(self.response, responses)):
+            result = main.process_message(self.messages[51], [])
+        self.assertEqual(result["language"], "English")
+        self.assertEqual(result["route"], "review")
+        self.assertEqual(result["text"], post.replace("Maya Chen", "[NAME]").replace(
+            "maya@example.com", "[EMAIL]"
+        ))
+
+    def test_9_does_not_support_damage_even_if_model_can_quote_it(self):
+        claim = "Physical damage to the hospital parking lot"
+        post = self.messages[8]["message"]
+        # Even if a damage message exists, the model must cite supporting evidence.
+        evidence = [{"id": 9, "text": post}, {"id": 36, "text": self.messages[35]["message"]}]
+        response = self.response({"matches": [{"id": 9, "quote": post}]})
+        with patch.object(fact_check.ollama, "generate", return_value=response):
+            checked = fact_check.check_report(claim, evidence)
+        self.assertEqual(checked["claims"], [
+            {"claim": claim, "status": "not_found", "post_ids": []}
+        ])
+
+    def test_16_preserves_quantity_and_writes_riverside_park(self):
+        post = self.messages[15]["message"]
+        response = self.response({
+            "names": ["Six families"], "phones": [], "emails": [], "places": ["Riverside Park"],
+        })
+        with patch.object(privacy.ollama, "generate", return_value=response):
+            redacted = privacy.redact(post)["redacted_text"]
+        self.assertEqual(redacted, post)
+        with patch.object(main, "write_incident") as writer:
+            section = main.verified_section("RIVERSIDE PARK", [{"id": 16, "text": redacted}])
+        writer.assert_not_called()
+        self.assertEqual(section, {"Needs": [f"{post} (#16)"], "Damage": []})
+
+    def test_water_requests_stay_with_the_groups_they_name(self):
+        from llm import duplicates, sorter
+
+        for index, original_index, label, places in [
+            (8, 1, "medical", ["Central Hospital"]),
+            (9, 2, "rescue", ["hospital parking lot"]),
+            (21, 1, "medical", ["Central Hospital"]),
+            (31, 1, "medical", ["Central Hospital"]),
+            (47, 1, "medical", ["Central Hospital"]),
+        ]:
+            with self.subTest(message=index), patch.object(duplicates.ollama, "generate") as model:
+                post = self.messages[index - 1]["message"]
+                need = sorter.grounded_need_type(post, label)
+                original = {
+                    "id": original_index, "text": self.messages[original_index - 1]["message"],
+                    "places": ["Central Hospital"], "need_type": "food_water",
+                    "kind": "request", "duplicate_of": None,
+                }
+                self.assertEqual(need, "food_water")
+                self.assertEqual(duplicates.find_duplicate(post, need, "request", places, [original]),
+                                 {"duplicate_of": original_index})
+                model.assert_not_called()

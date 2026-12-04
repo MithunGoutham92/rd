@@ -8,13 +8,13 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from llm.details import extract_details
-from llm.duplicates import find_duplicate
-from llm.fact_check import check_report
+from llm.duplicates import find_duplicate, normalize_text
+from llm.fact_check import check_report, has_damage_evidence
 from llm.language import process_post
 from llm.privacy import redact
 from llm.report_writer import write_incident
 from llm.sorter import classify_post
-from llm.utils import DATA_FOLDER, load_data, save_data
+from llm.utils import DATA_FOLDER, load_data, save_data, split_sentences
 
 UNKNOWN_AREA = "Place not given"
 REPORT_FILE = "report.txt"
@@ -87,21 +87,74 @@ def group_by_area(posts):
     return areas
 
 
+_REPORT_PLACEHOLDER = re.compile(r"\[(?:NAME|PHONE|EMAIL)\]", re.IGNORECASE)
+_RESOURCE = re.compile(
+    r"\b(?:need|send|bring|deliver|provide) (water|food|medicine|blankets|shelter|rescue)\b"
+)
+
+
+def source_need(text):
+    normalized = normalize_text(text)
+    matches = set(_RESOURCE.findall(normalized))
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
 def verified_section(area, incident):
     evidence = [{"id": post["id"], "text": post["text"]} for post in incident]
     texts = list(dict.fromkeys(post["text"] for post in evidence))
-    section = write_incident(area, texts)
     lines = {"Needs": [], "Damage": []}
     seen = set()
-    for category, sentences in section.items():
-        for sentence in sentences:
-            for claim in check_report(sentence, evidence)["claims"]:
-                claim_text = claim["claim"]
-                if claim["status"] != "supported" or claim_text.casefold() in seen:
+    covered_needs = set()
+
+    def add_claim(text, *, source_ids=None):
+        if _REPORT_PLACEHOLDER.search(text):
+            return
+        if has_damage_evidence(text):
+            category = "Damage"
+        else:
+            # A shortage or request can be mislabeled in the draft.
+            category = "Needs"
+        key = text.casefold().rstrip(".!?: ")
+        resource = source_need(text) if category == "Needs" else None
+        if key in seen or (resource and resource in covered_needs):
+            return
+        if source_ids is None:
+            checked = check_report(text, evidence)["claims"]
+            if len(checked) != 1 or checked[0]["status"] != "supported":
+                return
+            source_ids = checked[0]["post_ids"]
+        seen.add(key)
+        if resource:
+            covered_needs.add(resource)
+        ids = ", ".join(f"#{post_id}" for post_id in source_ids)
+        lines[category].append(f"{text} ({ids})")
+
+    # Lead with a source sentence for an explicitly stated supply or rescue
+    # request. Prefer a witness that gives the affected count.
+    source_sentences = {}
+    for post in evidence:
+        for sentence in split_sentences(post["text"]):
+            if not _REPORT_PLACEHOLDER.search(sentence):
+                source_sentences.setdefault(sentence, []).append(post["id"])
+    for sentence in sorted(
+        source_sentences,
+        key=lambda text: not any(word.isdigit() for word in normalize_text(text).split()),
+    ):
+        if source_need(sentence):
+            add_claim(sentence, source_ids=source_sentences[sentence])
+
+    if len(source_sentences) == 1 and covered_needs:
+        return lines
+
+    section = write_incident(area, texts)
+    for sentences in section.values():
+        for draft in sentences:
+            for sentence in split_sentences(draft):
+                # A fuller source sentence for this resource is already cited.
+                draft_topics = set(normalize_text(sentence).split())
+                if draft_topics & covered_needs and not has_damage_evidence(sentence):
                     continue
-                seen.add(claim_text.casefold())
-                ids = ", ".join(f"#{post_id}" for post_id in claim["post_ids"])
-                lines[category.capitalize()].append(f"{claim_text} ({ids})")
+                add_claim(sentence)
     return lines
 
 
