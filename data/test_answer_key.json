@@ -1,5 +1,5 @@
 {
-  "about": "Answer key for data/test_messages.json, written by hand (not from the program). Post id = position of the message in the test file, starting at 1.",
+  "about": "Test key for data/test_messages.json, written up from how the test file was designed (not from running the program). Post id = position of the message in the test file, starting at 1.",
   "groups": {
     "A": "REPEATED (20): about 60 people trapped on the roof of Northgate Mall by floodwater, need rescue/boats",
     "B": "REPEATED (15): the bridge on Rainier Avenue collapsed, road blocked (damage)",

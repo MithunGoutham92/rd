@@ -7,32 +7,45 @@ Every LLM call runs on your own computer using llama3.2 for consistency across t
 ## RD Olympus: how to run and test (team notes)
 
 ### Setup
-1. Install Ollama and download the model: `ollama pull llama3.2`
-2. Install the Python package: `pip3 install -r requirements.txt`
+You need Ollama running on your computer with the llama3.2 model:
+1. `ollama pull llama3.2`
+2. `pip3 install -r requirements.txt`
 
 ### Run
-`python3 main.py`, then type a post, `demo`, `report` or `quit`.
-Posts are saved in `data/posts.json`. Start a fresh run with `data/posts.json` set to `[]`.
+Run `python3 main.py` from the project folder. Then you can type a post, `demo`, `report` or `quit`.
+Every post gets saved in `data/posts.json`. Before a fresh run, set that file back to `[]`.
 
 ### Where the side note is
-Unbelievable messages are kept out of the report and saved in **`data/side_note.txt`**, a side note for the authorities.
-(Integration: update this line if the file name changes.)
+Unbelievable messages stay out of the report. They go in **`data/side_note.txt`** instead, as a side note for the authorities.
+(If the file name changes during integration, update this line.)
 
-### Tests
+### Testing
+We tested at two levels: each tool on its own, and the whole program on one big test file.
+
 | Command | What it checks |
 |---|---|
-| `python3 score.py sorter` (or `privacy`, `language`, `details`, `fact_check`) | One tool against its cases in `data/my_cases/` |
-| `python3 test_duplicates.py` | Duplicates tool on 10 hand-picked cases |
-| `python3 test_duplicates_batch.py` | Duplicates tool on a 20/15/10 batch plus 4 single incidents |
+| `python3 score.py sorter` (or `privacy`, `language`, `details`, `fact_check`) | One tool against its own test cases in `data/my_cases/` |
+| `python3 test_duplicates.py` | The duplicates tool on 10 hand-picked cases |
+| `python3 test_duplicates_batch.py` | The duplicates tool on a 20/15/10 batch plus 4 single incidents |
 | `python3 check_results.py` | A full run of `main.py` on `data/test_messages.json` (see below) |
 
-**Full test file:** `data/test_messages.json` has 52 messages in the same format Cidney will use:
-- 3 repeated incidents: Northgate Mall roof rescue (20 messages), Rainier Avenue bridge collapse (15), Roosevelt Community Center food (10). They use different wording and some are in Spanish, French or Haitian Creole.
-- 4 single incidents, including a hard one: a woman in labor at Roosevelt Community Center, the same place as the food incident but a different incident.
-- 2 unusual messages (a tourist question and a spam text) and 1 unbelievable message (a giant octopus).
-- Some messages include a name and phone number, to test privacy.
+**The full test file.** `data/test_messages.json` has 52 messages, set up the same way the grader will test us:
+- **3 repeated incidents:** people trapped on the Northgate Mall roof (20 messages), the Rainier Avenue bridge collapse (15) and families with no food at Roosevelt Community Center (10). They're worded differently, and some are in Spanish, French or Haitian Creole.
+- **4 single incidents.** One is on purpose tricky: a woman in labor at Roosevelt Community Center. Same place as the food incident, but a different emergency, so it should NOT get merged.
+- **2 unusual messages** (a tourist question and a spam text) and **1 unbelievable message** (a giant octopus).
+- A couple of messages include a real-looking name and phone number, to check that privacy works.
 
-The answer key, `data/test_answer_key.json`, was written by hand without running the program. After a run, `check_results.py` compares `data/posts.json`, `data/report.txt` and the side note against it and prints PASS or FAIL for each check. Every fact in the report still needs to be read by a person.
+**How we know the right answers.** I wrote up a test key, `data/test_answer_key.json`, based on how the test file was designed, not by running the program. That way the test checks the program against what should happen, not against itself.
+
+**How to check a run.** Start with `data/posts.json` as `[]`, run `main.py` on the test file, then run `python3 check_results.py`. It prints PASS or FAIL for each check: every message saved, each repeated incident counted once, single incidents kept separate, the octopus kept out of the report and put in the side note, and no names or phone numbers leaking. Someone still has to read `data/report.txt` to make sure every fact actually came from the messages.
+
+### What testing found so far
+Things `main.py` still needs before the grader runs it:
+- Read a JSON file of messages. Right now it only takes posts you type one at a time.
+- Save the report to `data/report.txt`. Right now it only prints it.
+- Send the unbelievable message to the side note. Nothing does this yet.
+- Save each message's `sender` in `data/posts.json`.
+- Say how many messages reported each incident.
 
 ## Goals
 

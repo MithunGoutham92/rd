@@ -5,8 +5,8 @@ How to use it:
   2. Run main.py on data/test_messages.json, so it writes data/posts.json and data/report.txt
   3. Run:  python3 check_results.py
 
-The answer key (data/test_answer_key.json) was written by hand, not by running the program,
-so it says what SHOULD happen. Post ids are the position of each message in the test file.
+The test key (data/test_answer_key.json) was written up from how the test file was designed, not by
+running the program, so it says what SHOULD happen. Post ids are the position of each message in the test file.
 """
 import json
 from pathlib import Path
