@@ -4,6 +4,49 @@ ReliefDesk helps disaster-relief coordinators. People text the ReliefDesk number
 
 Every LLM call runs on your own computer using llama3.2 for consistency across teams and teammates.
 
+## RD Olympus: how to run and test (team notes)
+
+### Setup
+You need Ollama running on your computer with the llama3.2 model:
+1. `ollama pull llama3.2`
+2. `pip3 install -r requirements.txt`
+
+### Run
+Run `python3 main.py` from the project folder. Then you can type a post, `demo`, `report` or `quit`.
+Every post gets saved in `data/posts.json`. Before a fresh run, set that file back to `[]`.
+
+### Where the side note is
+Unbelievable messages stay out of the report. They go in **`data/side_note.txt`** instead, as a side note for the authorities.
+(If the file name changes during integration, update this line.)
+
+### Testing
+We tested at two levels: each tool on its own, and the whole program on one big test file.
+
+| Command | What it checks |
+|---|---|
+| `python3 score.py sorter` (or `privacy`, `language`, `details`, `fact_check`) | One tool against its own test cases in `data/my_cases/` |
+| `python3 test_duplicates.py` | The duplicates tool on 10 hand-picked cases |
+| `python3 test_duplicates_batch.py` | The duplicates tool on a 20/15/10 batch plus 4 single incidents |
+| `python3 check_results.py` | A full run of `main.py` on `data/test_messages.json` (see below) |
+
+**The full test file.** `data/test_messages.json` has 52 messages, set up the same way the grader will test us:
+- **3 repeated incidents:** people trapped on the Northgate Mall roof (20 messages), the Rainier Avenue bridge collapse (15) and families with no food at Roosevelt Community Center (10). They're worded differently, and some are in Spanish, French or Haitian Creole.
+- **4 single incidents.** One is on purpose tricky: a woman in labor at Roosevelt Community Center. Same place as the food incident, but a different emergency, so it should NOT get merged.
+- **2 unusual messages** (a tourist question and a spam text) and **1 unbelievable message** (a giant octopus).
+- A couple of messages include a real-looking name and phone number, to check that privacy works.
+
+**How we know the right answers.** I wrote up a test key, `data/test_answer_key.json`, based on how the test file was designed, not by running the program. That way the test checks the program against what should happen, not against itself.
+
+**How to check a run.** Start with `data/posts.json` as `[]`, run `main.py` on the test file, then run `python3 check_results.py`. It prints PASS or FAIL for each check: every message saved, each repeated incident counted once, single incidents kept separate, the octopus kept out of the report and put in the side note, and no names or phone numbers leaking. Someone still has to read `data/report.txt` to make sure every fact actually came from the messages.
+
+### What testing found so far
+Things `main.py` still needs before the grader runs it:
+- Read a JSON file of messages. Right now it only takes posts you type one at a time.
+- Save the report to `data/report.txt`. Right now it only prints it.
+- Send the unbelievable message to the side note. Nothing does this yet.
+- Save each message's `sender` in `data/posts.json`.
+- Say how many messages reported each incident.
+
 ## Goals
 
 The assistant receives messages as JSON objects that look like this:
@@ -86,6 +129,27 @@ Before you hand in, check that your assistant works as it should. Cidney will ev
 - **1 unbelievable message:** for example, "A wave as tall as a mountain hit the town last night and nobody saw it."
 
 Cidney then reads your `data/report.txt` and your side note. Start the run with `data/posts.json` as an empty list (`[]`).
+
+### Run the team’s batch test
+
+With Ollama running and the `llama3.2` model installed, start from a test checkout
+with `data/posts.json` containing `[]` and run:
+
+```sh
+python3 main.py data/integration_cases.json
+```
+
+Rerun the same batch command to resume an interrupted input. The batch saves
+the processed messages before writing the reports. If report
+generation needs to be retried, run `python3 main.py --report-only`.
+
+The test file contains 52 synthetic messages. In `data/report.txt`, look for
+three repeated incidents with 20, 15, and 10 messages and four single incidents.
+Check that the reported needs and damage match the cited messages. Two unrelated
+messages should add no relief claims. The extraordinary report should appear
+in `data/review_notes.txt`, the separate side note for authorities. Check both
+files for personal details. The message log in `data/posts.json` keeps the sender
+for human follow-up.
 
 ## Rubric
 **Peer evaluation (50%):** you will evaluate each of your teammates (not yourself) through the following questions.

@@ -1,0 +1,506 @@
+[
+  {
+    "time": "2027-01-12 08:06",
+    "sender": "555-4191",
+    "location": {
+      "latitude": 47.7024,
+      "longitude": -122.3253,
+      "accuracy_m": 3000
+    },
+    "message": "Rescue needed at Northgate Mall, a big group on the roof surrounded by floodwater."
+  },
+  {
+    "time": "2027-01-12 08:08",
+    "sender": "555-8022",
+    "location": {
+      "latitude": 47.5212,
+      "longitude": -122.2682,
+      "accuracy_m": 1500
+    },
+    "message": "Bridge out on Rainier Avenue, we are cut off from the south side."
+  },
+  {
+    "time": "2027-01-12 08:10",
+    "sender": "555-7943",
+    "location": {
+      "latitude": 47.5201,
+      "longitude": -122.2683,
+      "accuracy_m": 3000
+    },
+    "message": "The old bridge on Rainier Avenue fell down in the storm. Traffic can't get through."
+  },
+  {
+    "time": "2027-01-12 08:14",
+    "sender": "555-6624",
+    "location": {
+      "latitude": 47.5172,
+      "longitude": -122.269,
+      "accuracy_m": 3000
+    },
+    "message": "Saw the Rainier Avenue bridge break apart in the flood. Road is closed now."
+  },
+  {
+    "time": "2027-01-12 08:18",
+    "sender": "555-4855",
+    "location": {
+      "latitude": 47.5204,
+      "longitude": -122.2741,
+      "accuracy_m": 400
+    },
+    "message": "Rainier bridge down. Detour needed."
+  },
+  {
+    "time": "2027-01-12 08:22",
+    "sender": "555-6366",
+    "location": {
+      "latitude": 47.522,
+      "longitude": -122.2694,
+      "accuracy_m": 800
+    },
+    "message": "Is anyone fixing the Rainier Avenue bridge? It collapsed and we're stuck on this side."
+  },
+  {
+    "time": "2027-01-12 08:24",
+    "sender": "555-4137",
+    "location": {
+      "latitude": 47.6761,
+      "longitude": -122.3203,
+      "accuracy_m": 800
+    },
+    "message": "The families at Roosevelt Community Center haven't eaten since yesterday. About 120 families."
+  },
+  {
+    "time": "2027-01-12 08:29",
+    "sender": "555-3308",
+    "location": {
+      "latitude": 47.68,
+      "longitude": -122.3152,
+      "accuracy_m": 50
+    },
+    "message": "We need food at Roosevelt Community Center, there are about 120 families here."
+  },
+  {
+    "time": "2027-01-12 08:30",
+    "sender": "555-2909",
+    "location": null,
+    "message": "Northgate Mall is flooded and about 60 shoppers climbed onto the roof to escape the water."
+  },
+  {
+    "time": "2027-01-12 08:31",
+    "sender": "555-8060",
+    "location": {
+      "latitude": 47.6742,
+      "longitude": -122.3201,
+      "accuracy_m": 50
+    },
+    "message": "En el Centro Comunitario Roosevelt hay 120 familias sin comida."
+  },
+  {
+    "time": "2027-01-12 08:36",
+    "sender": "555-9501",
+    "location": null,
+    "message": "Part of the Rainier Avenue bridge fell into the creek. Don't drive there."
+  },
+  {
+    "time": "2027-01-12 08:39",
+    "sender": "555-3672",
+    "location": {
+      "latitude": 47.5224,
+      "longitude": -122.2713,
+      "accuracy_m": 400
+    },
+    "message": "Rainier Avenue bridge has collapsed. Someone needs to block the road before a car drives off it."
+  },
+  {
+    "time": "2027-01-12 08:41",
+    "sender": "555-4533",
+    "location": {
+      "latitude": 47.6126,
+      "longitude": -122.3398,
+      "accuracy_m": 50
+    },
+    "message": "A water main broke on Pike Street and the basements on the block are flooding."
+  },
+  {
+    "time": "2027-01-12 08:45",
+    "sender": "555-2604",
+    "location": {
+      "latitude": 47.6094,
+      "longitude": -122.3438,
+      "accuracy_m": 3000
+    },
+    "message": "Is Pike Place Market open for tourists this weekend?"
+  },
+  {
+    "time": "2027-01-12 08:50",
+    "sender": "555-7515",
+    "location": {
+      "latitude": 47.5241,
+      "longitude": -122.2677,
+      "accuracy_m": 1500
+    },
+    "message": "The Rainier Avenue bridge collapse has cut off our neighborhood from the hospital."
+  },
+  {
+    "time": "2027-01-12 08:53",
+    "sender": "555-6356",
+    "location": {
+      "latitude": 47.5182,
+      "longitude": -122.2726,
+      "accuracy_m": 400
+    },
+    "message": "Le pont de Rainier Avenue s'est effondré ce matin, la route est coupée."
+  },
+  {
+    "time": "2027-01-12 08:56",
+    "sender": "555-1367",
+    "location": {
+      "latitude": 47.7052,
+      "longitude": -122.3279,
+      "accuracy_m": 50
+    },
+    "message": "Group of about 60 trapped on Northgate Mall rooftop by floodwaters, needs evacuation"
+  },
+  {
+    "time": "2027-01-12 09:00",
+    "sender": "555-6388",
+    "location": {
+      "latitude": 47.7027,
+      "longitude": -122.327,
+      "accuracy_m": 150
+    },
+    "message": "The flood trapped roughly 60 people on top of Northgate Mall. Nobody can reach them."
+  },
+  {
+    "time": "2027-01-12 09:01",
+    "sender": "555-1239",
+    "location": {
+      "latitude": 47.5205,
+      "longitude": -122.2716,
+      "accuracy_m": 50
+    },
+    "message": "Rainier Ave bridge is down!! road completely blocked"
+  },
+  {
+    "time": "2027-01-12 09:02",
+    "sender": "555-3340",
+    "location": {
+      "latitude": 47.7031,
+      "longitude": -122.3257,
+      "accuracy_m": 400
+    },
+    "message": "I can see people waving from the roof of Northgate Mall, looks like 60 or so. They need rescue."
+  },
+  {
+    "time": "2027-01-12 09:07",
+    "sender": "555-6451",
+    "location": {
+      "latitude": 47.7076,
+      "longitude": -122.3283,
+      "accuracy_m": 150
+    },
+    "message": "PLEASE SEND A BOAT TO NORTHGATE MALL ROOF 60 PEOPLE"
+  },
+  {
+    "time": "2027-01-12 09:11",
+    "sender": "555-2272",
+    "location": {
+      "latitude": 47.7056,
+      "longitude": -122.3248,
+      "accuracy_m": 1500
+    },
+    "message": "Por favor, rescaten a la gente en el techo de Northgate Mall. El agua sigue subiendo."
+  },
+  {
+    "time": "2027-01-12 09:14",
+    "sender": "555-3523",
+    "location": {
+      "latitude": 47.7092,
+      "longitude": -122.3283,
+      "accuracy_m": 800
+    },
+    "message": "Somos unas 60 personas atrapadas en el techo del centro comercial Northgate. Necesitamos botes."
+  },
+  {
+    "time": "2027-01-12 09:18",
+    "sender": "555-4304",
+    "location": {
+      "latitude": 47.7064,
+      "longitude": -122.3214,
+      "accuracy_m": 150
+    },
+    "message": "My family is with around 60 people on the Northgate Mall roof. We can't get down because of the flood."
+  },
+  {
+    "time": "2027-01-12 09:23",
+    "sender": "555-4095",
+    "location": {
+      "latitude": 47.7043,
+      "longitude": -122.3275,
+      "accuracy_m": 800
+    },
+    "message": "About 60 people are stuck on the roof of Northgate Mall. The water is rising. Please send boats."
+  },
+  {
+    "time": "2027-01-12 09:29",
+    "sender": "555-4096",
+    "location": null,
+    "message": "Northgate Mall roof - maybe 60 people waiting for a boat, kids too"
+  },
+  {
+    "time": "2027-01-12 09:30",
+    "sender": "555-9807",
+    "location": {
+      "latitude": 47.6057,
+      "longitude": -122.3364,
+      "accuracy_m": 400
+    },
+    "message": "A giant octopus pulled the ferry under in Elliott Bay last night and then climbed onto the waterfront."
+  },
+  {
+    "time": "2027-01-12 09:33",
+    "sender": "555-2768",
+    "location": {
+      "latitude": 47.7054,
+      "longitude": -122.3259,
+      "accuracy_m": 150
+    },
+    "message": "Environ 60 personnes sont coincées sur le toit du centre commercial Northgate à cause de l'inondation."
+  },
+  {
+    "time": "2027-01-12 09:37",
+    "sender": "555-8359",
+    "location": null,
+    "message": "Congratulations!! You won a $500 gift card. Reply YES to claim your prize."
+  },
+  {
+    "time": "2027-01-12 09:38",
+    "sender": "555-1490",
+    "location": {
+      "latitude": 47.6744,
+      "longitude": -122.3162,
+      "accuracy_m": 1500
+    },
+    "message": "Roosevelt Community Center shelter is out of food and formula for babies"
+  },
+  {
+    "time": "2027-01-12 09:39",
+    "sender": "555-3091",
+    "location": {
+      "latitude": 47.5213,
+      "longitude": -122.2689,
+      "accuracy_m": 150
+    },
+    "message": "Pon Rainier Avenue a tonbe, machin pa ka pase."
+  },
+  {
+    "time": "2027-01-12 09:45",
+    "sender": "555-5562",
+    "location": {
+      "latitude": 47.6828,
+      "longitude": -122.2876,
+      "accuracy_m": 400
+    },
+    "message": "Power lines are down across 35th Ave NE and they are sparking in the water."
+  },
+  {
+    "time": "2027-01-12 09:50",
+    "sender": "555-2033",
+    "location": {
+      "latitude": 47.5193,
+      "longitude": -122.2724,
+      "accuracy_m": 50
+    },
+    "message": "The bridge on Rainier Avenue collapsed this morning. Cars can't get across."
+  },
+  {
+    "time": "2027-01-12 09:53",
+    "sender": "555-8034",
+    "location": {
+      "latitude": 47.5233,
+      "longitude": -122.2696,
+      "accuracy_m": 800
+    },
+    "message": "Rainier Avenue: bridge collapsed, both lanes gone"
+  },
+  {
+    "time": "2027-01-12 09:58",
+    "sender": "555-9165",
+    "location": {
+      "latitude": 47.7041,
+      "longitude": -122.3214,
+      "accuracy_m": 1500
+    },
+    "message": "Sixty of us are on top of Northgate Mall, flood water all around, we need rescue"
+  },
+  {
+    "time": "2027-01-12 10:01",
+    "sender": "555-8976",
+    "location": {
+      "latitude": 47.6771,
+      "longitude": -122.3163,
+      "accuracy_m": 3000
+    },
+    "message": "Les 120 familles du centre communautaire Roosevelt n'ont plus de nourriture."
+  },
+  {
+    "time": "2027-01-12 10:02",
+    "sender": "555-5327",
+    "location": {
+      "latitude": 47.7046,
+      "longitude": -122.3264,
+      "accuracy_m": 150
+    },
+    "message": "people trapped on northgate mall roof!!! water everywhere pls help"
+  },
+  {
+    "time": "2027-01-12 10:08",
+    "sender": "555-3528",
+    "location": {
+      "latitude": 47.6785,
+      "longitude": -122.3189,
+      "accuracy_m": 50
+    },
+    "message": "No food left at the Roosevelt Community Center. 120 families, lots of kids."
+  },
+  {
+    "time": "2027-01-12 10:12",
+    "sender": "555-1969",
+    "location": {
+      "latitude": 47.5166,
+      "longitude": -122.2687,
+      "accuracy_m": 400
+    },
+    "message": "El puente de Rainier Avenue se derrumbó. Nadie puede cruzar."
+  },
+  {
+    "time": "2027-01-12 10:13",
+    "sender": "555-9510",
+    "location": {
+      "latitude": 47.7088,
+      "longitude": -122.3238,
+      "accuracy_m": 50
+    },
+    "message": "Il y a une soixantaine de personnes sur le toit du Northgate Mall. Envoyez des bateaux, s'il vous plaît."
+  },
+  {
+    "time": "2027-01-12 10:19",
+    "sender": "555-7491",
+    "location": {
+      "latitude": 47.6788,
+      "longitude": -122.3171,
+      "accuracy_m": 3000
+    },
+    "message": "Please bring food and baby formula to the shelter at Roosevelt Community Center."
+  },
+  {
+    "time": "2027-01-12 10:20",
+    "sender": "555-3652",
+    "location": {
+      "latitude": 47.6727,
+      "longitude": -122.3198,
+      "accuracy_m": 50
+    },
+    "message": "120 families at the Roosevelt Community Center shelter have run out of food."
+  },
+  {
+    "time": "2027-01-12 10:25",
+    "sender": "555-1603",
+    "location": {
+      "latitude": 47.7058,
+      "longitude": -122.3229,
+      "accuracy_m": 150
+    },
+    "message": "Northgate Mall roof: 60 people, 3 hours waiting, water still rising"
+  },
+  {
+    "time": "2027-01-12 10:27",
+    "sender": "555-7864",
+    "location": {
+      "latitude": 47.6747,
+      "longitude": -122.3166,
+      "accuracy_m": 400
+    },
+    "message": "Roosevelt Community Center shelter needs meals and baby formula for 120 families."
+  },
+  {
+    "time": "2027-01-12 10:33",
+    "sender": "555-6445",
+    "location": {
+      "latitude": 47.7091,
+      "longitude": -122.3253,
+      "accuracy_m": 50
+    },
+    "message": "Gen anviwon 60 moun ki bloke sou do kay Northgate Mall la, dlo a ap monte. Voye bato souple."
+  },
+  {
+    "time": "2027-01-12 10:35",
+    "sender": "555-6446",
+    "location": {
+      "latitude": 47.7048,
+      "longitude": -122.3281,
+      "accuracy_m": 3000
+    },
+    "message": "Still waiting on the Northgate Mall roof. 60 people, no boats yet."
+  },
+  {
+    "time": "2027-01-12 10:41",
+    "sender": "555-3957",
+    "location": {
+      "latitude": 47.6778,
+      "longitude": -122.3161,
+      "accuracy_m": 400
+    },
+    "message": "Hungry families (around 120) at Roosevelt Community Center need food today."
+  },
+  {
+    "time": "2027-01-12 10:43",
+    "sender": "555-8888",
+    "location": {
+      "latitude": 47.7023,
+      "longitude": -122.3266,
+      "accuracy_m": 400
+    },
+    "message": "We are on the roof at Northgate, about sixty people, some elderly. Need boats to get off."
+  },
+  {
+    "time": "2027-01-12 10:45",
+    "sender": "555-9209",
+    "location": {
+      "latitude": 47.7098,
+      "longitude": -122.3238,
+      "accuracy_m": 1500
+    },
+    "message": "This is Maria Lopez, I'm on the Northgate Mall roof with about 60 others, call me at 206-555-0147."
+  },
+  {
+    "time": "2027-01-12 10:49",
+    "sender": "555-5110",
+    "location": {
+      "latitude": 47.52,
+      "longitude": -122.2749,
+      "accuracy_m": 50
+    },
+    "message": "Can't get to work, the Rainier Ave bridge is gone"
+  },
+  {
+    "time": "2027-01-12 10:54",
+    "sender": "555-1961",
+    "location": {
+      "latitude": 47.6798,
+      "longitude": -122.3185,
+      "accuracy_m": 400
+    },
+    "message": "A pregnant woman at Roosevelt Community Center is in labor and there is no doctor here."
+  },
+  {
+    "time": "2027-01-12 10:59",
+    "sender": "555-3412",
+    "location": {
+      "latitude": 47.6722,
+      "longitude": -122.3845,
+      "accuracy_m": 150
+    },
+    "message": "My father John Peters is at Ballard Library and he has diabetes. He ran out of insulin. My number is 206-555-0199."
+  }
+]
