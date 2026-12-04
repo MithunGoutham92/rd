@@ -52,16 +52,22 @@ context = """Follow these rules:
 
 8. Do not invent message counts or message IDs. These will be handled by the main program.
 
-9. If none of the messages contains a need or damage, return an empty section string."""
+9. If none of the messages contains a need or damage, return an empty section string.
+
+10. The examples are only used to demonstrate the output format. Never copy facts, locations, numbers, or damage descriptions from the examples into the actual report. Every reported fact must come from the current query posts.
+
+11. If the current posts do not mention any damage, do not generate a Damage statement, even if the examples contain damage information."""
+
 
 #examples = """TODO: a few examples of input and the exact output you want."""
-examples = """Example 1:
-Area: Delmas 60
+examples = """
+
+Example 1:
+Area: Harbor Point
 Posts:
-We are 40 people in Delmas 60 without clean water.
-The main road in Delmas 60 is blocked.
+We are 40 people in Harbor Point without clean water.
 Output:
-{"section": "Needs: 40 people in Delmas 60 need clean water.\\nDamage: The main road in Delmas 60 is blocked."}
+{"section": "Needs: 40 people in Harbor Point need clean water."}
 
 Example 2:
 Area: Jacmel
@@ -87,13 +93,21 @@ Output:
 #output_format = """TODO: the exact JSON the LLM must return."""
 output_format = """Return only a valid JSON object with exactly one key:
 
-{"section": "Needs: ...\\nDamage: ..."}
+{"section": "A short report containing only supported Needs and/or Damage statements."}
 
 The value of "section" must be a string.
 
 Use short factual sentences. Include only categories supported by the messages.
 
 If only Needs or only Damage is reported, include only that category.
+
+Never output an empty category heading.
+If there is no damage, omit the "Damage:" heading entirely.
+If there is no need, omit the "Needs:" heading entirely.
+For example, if the posts only mention a need for water, return:
+{"section": "Needs: The residents need clean water."}
+Do not return an empty string when the posts contain a relevant need or damage.
+
 
 If there are no relevant needs or damage, use an empty string.
 
