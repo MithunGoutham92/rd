@@ -110,14 +110,20 @@ def verified_section(area, incident):
     return lines
 
 
-def build_report(posts=None):
+def build_report(posts=None, *, progress=False):
     """Write one entry per incident, with a separate count and sources per claim."""
     if posts is None:
         posts = load_data("posts.json")
     lines = ["DRAFT situation report, for coordinator review. Not sent to anyone."]
-    for area, incidents in group_by_area(posts).items():
+    areas = group_by_area(posts)
+    total_incidents = sum(len(incidents) for incidents in areas.values())
+    incident_number = 0
+    for area, incidents in areas.items():
         area_lines = []
         for incident in incidents:
+            incident_number += 1
+            if progress:
+                print(f"Checking incident {incident_number}/{total_incidents}...", flush=True)
             section = verified_section(area, incident)
             if not any(section.values()):
                 continue
@@ -133,8 +139,8 @@ def build_report(posts=None):
     return "\n".join(lines) + "\n"
 
 
-def write_reports(posts):
-    report = build_report(posts)
+def write_reports(posts, *, progress=False):
+    report = build_report(posts, progress=progress)
     notes = ["DRAFT side note for authorities. These reports need verification."]
     for post in posts:
         if post.get("route") == "review":
@@ -163,12 +169,15 @@ def run_batch(path):
     posts = load_data("posts.json")
     if posts:
         raise ValueError("Batch runs require an empty data/posts.json ([]). Use a test copy.")
+    print(f"Loaded {len(records)} messages from {path.name}.", flush=True)
     for index, record in enumerate(records, 1):
+        print(f"Processing message {index}/{len(records)}...", flush=True)
         try:
             posts.append(process_message(record, posts))
         except (ValueError, ConnectionError, NotImplementedError) as error:
             raise ValueError(f"Message {index} could not be processed. {error}") from error
-    write_reports(posts)
+    print("Writing and fact-checking the situation report...", flush=True)
+    write_reports(posts, progress=True)
     save_data("posts.json", posts)
     print(f"Processed {len(posts)} messages. See data/{REPORT_FILE} and data/{REVIEW_FILE}.")
 
