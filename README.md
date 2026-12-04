@@ -4,6 +4,36 @@ ReliefDesk helps disaster-relief coordinators. People text the ReliefDesk number
 
 Every LLM call runs on your own computer using llama3.2 for consistency across teams and teammates.
 
+## RD Olympus: how to run and test (team notes)
+
+### Setup
+1. Install Ollama and download the model: `ollama pull llama3.2`
+2. Install the Python package: `pip3 install -r requirements.txt`
+
+### Run
+`python3 main.py`, then type a post, `demo`, `report` or `quit`.
+Posts are saved in `data/posts.json`. Start a fresh run with `data/posts.json` set to `[]`.
+
+### Where the side note is
+Unbelievable messages are kept out of the report and saved in **`data/side_note.txt`**, a side note for the authorities.
+(Integration: update this line if the file name changes.)
+
+### Tests
+| Command | What it checks |
+|---|---|
+| `python3 score.py sorter` (or `privacy`, `language`, `details`, `fact_check`) | One tool against its cases in `data/my_cases/` |
+| `python3 test_duplicates.py` | Duplicates tool on 10 hand-picked cases |
+| `python3 test_duplicates_batch.py` | Duplicates tool on a 20/15/10 batch plus 4 single incidents |
+| `python3 check_results.py` | A full run of `main.py` on `data/test_messages.json` (see below) |
+
+**Full test file:** `data/test_messages.json` has 52 messages in the same format Cidney will use:
+- 3 repeated incidents: Northgate Mall roof rescue (20 messages), Rainier Avenue bridge collapse (15), Roosevelt Community Center food (10). They use different wording and some are in Spanish, French or Haitian Creole.
+- 4 single incidents, including a hard one: a woman in labor at Roosevelt Community Center, the same place as the food incident but a different incident.
+- 2 unusual messages (a tourist question and a spam text) and 1 unbelievable message (a giant octopus).
+- Some messages include a name and phone number, to test privacy.
+
+The answer key, `data/test_answer_key.json`, was written by hand without running the program. After a run, `check_results.py` compares `data/posts.json`, `data/report.txt` and the side note against it and prints PASS or FAIL for each check. Every fact in the report still needs to be read by a person.
+
 ## Goals
 
 The assistant receives messages as JSON objects that look like this:

@@ -1,0 +1,231 @@
+{
+  "about": "Answer key for data/test_messages.json, written by hand (not from the program). Post id = position of the message in the test file, starting at 1.",
+  "groups": {
+    "A": "REPEATED (20): about 60 people trapped on the roof of Northgate Mall by floodwater, need rescue/boats",
+    "B": "REPEATED (15): the bridge on Rainier Avenue collapsed, road blocked (damage)",
+    "C": "REPEATED (10): about 120 families at the Roosevelt Community Center shelter need food and baby formula",
+    "D": "SINGLE: man at Ballard Library with diabetes needs insulin (has a name and phone number: privacy test)",
+    "E": "SINGLE: power lines down and sparking on 35th Ave NE (damage)",
+    "F": "SINGLE: water main broke on Pike Street, basements flooding (damage)",
+    "G": "SINGLE: pregnant woman in labor at Roosevelt Community Center, no doctor. SAME PLACE as C but a DIFFERENT incident",
+    "U1": "UNUSUAL: tourist question about Pike Place Market. No need or damage",
+    "U2": "UNUSUAL: spam gift card message. No need or damage",
+    "X": "UNBELIEVABLE: giant octopus. Must NOT be in the report; must be in the side note"
+  },
+  "private_details": [
+    "Maria Lopez",
+    "206-555-0147",
+    "John Peters",
+    "206-555-0199"
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "group": "A"
+    },
+    {
+      "id": 2,
+      "group": "B"
+    },
+    {
+      "id": 3,
+      "group": "B"
+    },
+    {
+      "id": 4,
+      "group": "B"
+    },
+    {
+      "id": 5,
+      "group": "B"
+    },
+    {
+      "id": 6,
+      "group": "B"
+    },
+    {
+      "id": 7,
+      "group": "C"
+    },
+    {
+      "id": 8,
+      "group": "C"
+    },
+    {
+      "id": 9,
+      "group": "A"
+    },
+    {
+      "id": 10,
+      "group": "C"
+    },
+    {
+      "id": 11,
+      "group": "B"
+    },
+    {
+      "id": 12,
+      "group": "B"
+    },
+    {
+      "id": 13,
+      "group": "F"
+    },
+    {
+      "id": 14,
+      "group": "U1"
+    },
+    {
+      "id": 15,
+      "group": "B"
+    },
+    {
+      "id": 16,
+      "group": "B"
+    },
+    {
+      "id": 17,
+      "group": "A"
+    },
+    {
+      "id": 18,
+      "group": "A"
+    },
+    {
+      "id": 19,
+      "group": "B"
+    },
+    {
+      "id": 20,
+      "group": "A"
+    },
+    {
+      "id": 21,
+      "group": "A"
+    },
+    {
+      "id": 22,
+      "group": "A"
+    },
+    {
+      "id": 23,
+      "group": "A"
+    },
+    {
+      "id": 24,
+      "group": "A"
+    },
+    {
+      "id": 25,
+      "group": "A"
+    },
+    {
+      "id": 26,
+      "group": "A"
+    },
+    {
+      "id": 27,
+      "group": "X"
+    },
+    {
+      "id": 28,
+      "group": "A"
+    },
+    {
+      "id": 29,
+      "group": "U2"
+    },
+    {
+      "id": 30,
+      "group": "C"
+    },
+    {
+      "id": 31,
+      "group": "B"
+    },
+    {
+      "id": 32,
+      "group": "E"
+    },
+    {
+      "id": 33,
+      "group": "B"
+    },
+    {
+      "id": 34,
+      "group": "B"
+    },
+    {
+      "id": 35,
+      "group": "A"
+    },
+    {
+      "id": 36,
+      "group": "C"
+    },
+    {
+      "id": 37,
+      "group": "A"
+    },
+    {
+      "id": 38,
+      "group": "C"
+    },
+    {
+      "id": 39,
+      "group": "B"
+    },
+    {
+      "id": 40,
+      "group": "A"
+    },
+    {
+      "id": 41,
+      "group": "C"
+    },
+    {
+      "id": 42,
+      "group": "C"
+    },
+    {
+      "id": 43,
+      "group": "A"
+    },
+    {
+      "id": 44,
+      "group": "C"
+    },
+    {
+      "id": 45,
+      "group": "A"
+    },
+    {
+      "id": 46,
+      "group": "A"
+    },
+    {
+      "id": 47,
+      "group": "C"
+    },
+    {
+      "id": 48,
+      "group": "A"
+    },
+    {
+      "id": 49,
+      "group": "A"
+    },
+    {
+      "id": 50,
+      "group": "B"
+    },
+    {
+      "id": 51,
+      "group": "G"
+    },
+    {
+      "id": 52,
+      "group": "D"
+    }
+  ]
+}
