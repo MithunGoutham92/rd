@@ -12,9 +12,14 @@ Output (dict):
     urgency (str): emergency, high, normal or low.
     Sample: {"need_type": "food_water", "urgency": "high"}
 
+The LLM lists the needs, but my code checks each one against the words in the post before picking,
+so a need the LLM made up can't win.
+
 Raises ValueError if the LLM's answer can't be used.
 Test it: python3 llm/sorter.py      Score it: python3 score.py sorter
 """
+import re
+
 import ollama
 
 # This lets the file work both as "python3 llm/sorter.py" and as "from llm.sorter import ...".
@@ -25,6 +30,26 @@ else:
 
 NEED_TYPES = ["rescue", "medical", "food_water", "shelter", "infrastructure", "other"]
 URGENCIES = ["emergency", "high", "normal", "low"]
+
+# Words that prove a post is really about each need. \b means "start of a word", so "eat" does not match "great".
+# "other" has no words: it is always allowed.
+EVIDENCE = {
+    "rescue": r"\btrap|\bburied\b|\brubble\b|\bmissing\b|\brescu|\bboats?\b|\bsearch\b",
+    "medical": r"\bdoctors?\b|\bnurses?\b|\bhospital|\bclinic|\bmedic|\binjur|\bsick\b|\bfever|\bdiarrh|\binsulin\b"
+               r"|\bantibiotic|\bpregnan|\blabor\b|\bmidwife\b|\bbandage|\bfirst aid\b|\bwound|\bbleed|\b(leg|arm|bone)s?\b",
+    "food_water": r"\bfood\b|\bwater\b|\bdrink|\bthirst|\bhung(er|ry)\b|\beat(en|ing)?\b|\bmeals?\b|\bcook|\brice\b|\bbeans\b",
+    "shelter": r"\bshelter|\btents?\b|\btarps?\b|\bcamps?\b|\bhomeless\b|\broofs?\b|\bsleep|\bplace to stay\b|\bhost\b"
+               r"|\bspare room\b",
+    "infrastructure": r"\broads?\b|\bbridges?\b|\belectric|\bpower\b|\blights?\b|\bphones?\b|\bnetwork\b|\btransport"
+                      r"|\brepair|\bfix\b",
+}
+
+
+def in_post(need, post):
+    """True if the post has a word that backs up this need."""
+    if need == "other":
+        return True
+    return re.search(EVIDENCE[need], post, re.IGNORECASE) is not None
 
 instruction = """You are a triage assistant for disaster-relief coordinators. You read one post from someone
 affected by a disaster (or someone offering help) and list every kind of need the post is about, plus how
@@ -83,7 +108,7 @@ def sort_post(post):
     tries = 0
     while tries < 3:
         tries += 1
-        output = ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500})
+        output = ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500, "temperature": 0})
         answer = read_json(output.response)
 
         needs = answer.get("needs")
@@ -102,12 +127,31 @@ def sort_post(post):
             continue
         urgency = urgency.strip().lower()
 
-        # My code, not the LLM, picks the need type: the first word in NEED_TYPES that the LLM listed.
-        need_type = "other"
+        # Keep only the needs the post really talks about, so a need the LLM made up is thrown out.
+        # "other" is not kept here: it only fits when no real need fits, which the step below decides.
+        checked = []
+        for need in cleaned:
+            if need in NEED_TYPES and need != "other" and in_post(need, post):
+                checked.append(need)
+
+        # My code, not the LLM, picks the need type: the first word in NEED_TYPES that is still on the list.
+        need_type = None
         for word in NEED_TYPES:
-            if word in cleaned:
+            if word in checked:
                 need_type = word
                 break
+
+        # If no real need is left (or the LLM only said "other"), use the first need the post's own words back up.
+        if need_type is None:
+            need_type = "other"
+            for word in NEED_TYPES:
+                if in_post(word, post):
+                    need_type = word
+                    break
+
+        # Missing a rescue is the worst mistake, so if the post has rescue words, it is rescue even if the LLM missed it.
+        if in_post("rescue", post):
+            need_type = "rescue"
         return {"need_type": need_type, "urgency": urgency}
 
     raise ValueError("The LLM did not give a usable need list and urgency after 3 tries.")
