@@ -1,0 +1,466 @@
+[
+  {
+    "time": "2027-01-12 08:00",
+    "sender": "+1-202-555-0100",
+    "location": null,
+    "message": "At Walmart, 40 people have no clean drinking water after the storm. Please send water."
+  },
+  {
+    "time": "2027-01-12 08:01",
+    "sender": "+1-202-555-0101",
+    "location": null,
+    "message": "The bridge on Route 2 at Riverside collapsed after the storm."
+  },
+  {
+    "time": "2027-01-12 08:02",
+    "sender": "+1-202-555-0102",
+    "location": null,
+    "message": "At Lincoln School, 12 families need shelter tonight because their homes were flooded."
+  },
+  {
+    "time": "2027-01-12 08:03",
+    "sender": "+1-202-555-0103",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "At Walmart, one adult needs insulin within two hours. This is a separate medical request."
+  },
+  {
+    "time": "2027-01-12 08:04",
+    "sender": "+1-202-555-0104",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Walmart has forty people without safe water following the storm. We need drinking water."
+  },
+  {
+    "time": "2027-01-12 08:05",
+    "sender": "+1-202-555-0105",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Riverside: the Route 2 bridge is down following the storm."
+  },
+  {
+    "time": "2027-01-12 08:06",
+    "sender": "+1-202-555-0106",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Twelve families at Lincoln School have flooded homes and need shelter tonight."
+  },
+  {
+    "time": "2027-01-12 08:07",
+    "sender": "+1-202-555-0107",
+    "location": null,
+    "message": "Two people are trapped on the roof of Oak Library and need rescue. Call me, Nora Patel, at +1-202-555-0144."
+  },
+  {
+    "time": "2027-01-12 08:08",
+    "sender": "+1-202-555-0108",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "We are the group of 40 at Walmart. The storm left us without clean water."
+  },
+  {
+    "time": "2027-01-12 08:09",
+    "sender": "+1-202-555-0109",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "The storm brought down the Route 2 bridge at Riverside."
+  },
+  {
+    "time": "2027-01-12 08:10",
+    "sender": "+1-202-555-0110",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Please arrange shelter tonight for the same 12 families at Lincoln School; their homes flooded."
+  },
+  {
+    "time": "2027-01-12 08:11",
+    "sender": "+1-202-555-0111",
+    "location": {
+      "latitude": 47.615,
+      "longitude": -122.32,
+      "accuracy_m": 1200
+    },
+    "message": "The storm broke the roof of Pine Clinic. No injuries or supply requests are reported in this message."
+  },
+  {
+    "time": "2027-01-12 08:12",
+    "sender": "+1-202-555-0112",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Please deliver safe drinking water to the 40 people at Walmart after the storm."
+  },
+  {
+    "time": "2027-01-12 08:13",
+    "sender": "+1-202-555-0113",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Reporting the same collapsed bridge: Route 2, Riverside, after the storm."
+  },
+  {
+    "time": "2027-01-12 08:14",
+    "sender": "+1-202-555-0114",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "En Lincoln School, 12 familias necesitan refugio esta noche porque sus casas se inundaron."
+  },
+  {
+    "time": "2027-01-12 08:15",
+    "sender": "+1-202-555-0115",
+    "location": null,
+    "message": "We are three people who need food. My name is Sam Lee; sam.lee@example.org. I cannot give a location."
+  },
+  {
+    "time": "2027-01-12 08:16",
+    "sender": "+1-202-555-0116",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Walmart: the same forty people are still without clean drinking water since the storm."
+  },
+  {
+    "time": "2027-01-12 08:17",
+    "sender": "+1-202-555-0117",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "El puente de la Ruta 2 en Riverside se derrumbó después de la tormenta."
+  },
+  {
+    "time": "2027-01-12 08:18",
+    "sender": "+1-202-555-0118",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Doce familias en Lincoln School tienen sus casas inundadas y necesitan refugio esta noche."
+  },
+  {
+    "time": "2027-01-12 08:19",
+    "sender": "+1-202-555-0119",
+    "location": null,
+    "message": "Is the airport open for tourists this weekend?"
+  },
+  {
+    "time": "2027-01-12 08:20",
+    "sender": "+1-202-555-0120",
+    "location": null,
+    "message": "Hay 40 personas en Walmart sin agua potable después de la tormenta. Necesitamos agua."
+  },
+  {
+    "time": "2027-01-12 08:21",
+    "sender": "+1-202-555-0121",
+    "location": null,
+    "message": "En Riverside, el puente de la Ruta 2 cayó tras la tormenta."
+  },
+  {
+    "time": "2027-01-12 08:22",
+    "sender": "+1-202-555-0122",
+    "location": null,
+    "message": "Lincoln School 的12户家庭房屋被淹，今晚需要住所。"
+  },
+  {
+    "time": "2027-01-12 08:23",
+    "sender": "+1-202-555-0123",
+    "location": null,
+    "message": "🦄🎉 xyzzy !!!"
+  },
+  {
+    "time": "2027-01-12 08:24",
+    "sender": "+1-202-555-0124",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "En Walmart, cuarenta personas necesitan agua potable desde la tormenta."
+  },
+  {
+    "time": "2027-01-12 08:25",
+    "sender": "+1-202-555-0125",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Riverside 的 Route 2 桥在暴风雨后倒塌了。"
+  },
+  {
+    "time": "2027-01-12 08:26",
+    "sender": "+1-202-555-0126",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "还是 Lincoln School 的那十二户家庭，家里进水了，今晚需要临时住所。"
+  },
+  {
+    "time": "2027-01-12 08:27",
+    "sender": "+1-202-555-0127",
+    "location": null,
+    "message": "Aliens in a flying saucer used a laser to destroy the Route 9 bridge at Harbor. I am Alex Rowan, alex.rowan@example.org, phone +1-202-555-0199."
+  },
+  {
+    "time": "2027-01-12 08:28",
+    "sender": "+1-202-555-0128",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Somos el grupo de 40 en Walmart; no tenemos agua limpia después de la tormenta."
+  },
+  {
+    "time": "2027-01-12 08:29",
+    "sender": "+1-202-555-0129",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "报告同一座桥：Riverside 的 Route 2 桥已在暴风雨后坍塌。"
+  },
+  {
+    "time": "2027-01-12 08:30",
+    "sender": "+1-202-555-0130",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "À Lincoln School, 12 familles dont les maisons sont inondées ont besoin d’un abri ce soir."
+  },
+  {
+    "time": "2027-01-12 08:31",
+    "sender": "+1-202-555-0131",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "请给 Walmart 的40个人送饮用水，暴风雨后这里没有干净的水。"
+  },
+  {
+    "time": "2027-01-12 08:32",
+    "sender": "+1-202-555-0132",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Le pont de la Route 2 à Riverside s’est effondré après la tempête."
+  },
+  {
+    "time": "2027-01-12 08:33",
+    "sender": "+1-202-555-0133",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Lincoln School の12家族は家が浸水したため、今夜の避難場所が必要です。"
+  },
+  {
+    "time": "2027-01-12 08:34",
+    "sender": "+1-202-555-0134",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Walmart 有四十个人，暴风雨之后一直缺少安全饮用水。"
+  },
+  {
+    "time": "2027-01-12 08:35",
+    "sender": "+1-202-555-0135",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "À Riverside, la tempête a détruit le pont de la Route 2."
+  },
+  {
+    "time": "2027-01-12 08:36",
+    "sender": "+1-202-555-0136",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Lincoln School의 12가구는 집이 침수되어 오늘 밤 머물 대피소가 필요합니다."
+  },
+  {
+    "time": "2027-01-12 08:37",
+    "sender": "+1-202-555-0137",
+    "location": null,
+    "message": "我们还是 Walmart 的那40个人，暴风雨后没有干净饮用水。"
+  },
+  {
+    "time": "2027-01-12 08:38",
+    "sender": "+1-202-555-0138",
+    "location": null,
+    "message": "The Route 2 bridge at Riverside has collapsed since the storm."
+  },
+  {
+    "time": "2027-01-12 08:39",
+    "sender": "+1-202-555-0139",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "À Walmart, 40 personnes n’ont plus d’eau potable depuis la tempête. Envoyez de l’eau."
+  },
+  {
+    "time": "2027-01-12 08:40",
+    "sender": "+1-202-555-0140",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Riverside の Route 2 の橋は嵐の後に崩落しました。"
+  },
+  {
+    "time": "2027-01-12 08:41",
+    "sender": "+1-202-555-0141",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Quarante personnes à Walmart ont besoin d’eau potable après la tempête."
+  },
+  {
+    "time": "2027-01-12 08:42",
+    "sender": "+1-202-555-0142",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Riverside의 Route 2 다리가 폭풍 이후 무너졌습니다."
+  },
+  {
+    "time": "2027-01-12 08:43",
+    "sender": "+1-202-555-0143",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "The storm left the forty-person group at Walmart with no safe drinking water."
+  },
+  {
+    "time": "2027-01-12 08:44",
+    "sender": "+1-202-555-0144",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "My name is Luis Ortega, phone +1-202-555-0122. The Route 2 bridge at Riverside collapsed after the storm."
+  },
+  {
+    "time": "2027-01-12 08:45",
+    "sender": "+1-202-555-0145",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Water request for Walmart: 40 people, no potable water after the storm."
+  },
+  {
+    "time": "2027-01-12 08:46",
+    "sender": "+1-202-555-0146",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Another report of the same storm damage: the bridge on Route 2 at Riverside is down."
+  },
+  {
+    "time": "2027-01-12 08:47",
+    "sender": "+1-202-555-0147",
+    "location": null,
+    "message": "This is Maya Chen, maya.chen@example.org. Forty people at Walmart need clean water after the storm."
+  },
+  {
+    "time": "2027-01-12 08:48",
+    "sender": "+1-202-555-0148",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "I am reporting the same water shortage at Walmart: forty people affected by the storm."
+  },
+  {
+    "time": "2027-01-12 08:49",
+    "sender": "+1-202-555-0149",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Walmart の40人は嵐の後、安全な飲み水がありません。飲料水が必要です。"
+  },
+  {
+    "time": "2027-01-12 08:50",
+    "sender": "+1-202-555-0150",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "Walmart의 40명이 폭풍 이후 깨끗한 식수를 구하지 못하고 있습니다. 물이 필요합니다."
+  },
+  {
+    "time": "2027-01-12 08:51",
+    "sender": "+1-202-555-0151",
+    "location": {
+      "latitude": 47.6097,
+      "longitude": -122.3331,
+      "accuracy_m": 800
+    },
+    "message": "No clean drinking water for the group of 40 at Walmart following the storm. Please help."
+  }
+]
